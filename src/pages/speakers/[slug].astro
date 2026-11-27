@@ -1,0 +1,183 @@
+---
+import { type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { getList } from '../../utils/lists';
+import { getSessions, sessionHref } from '../../utils/sessions';
+import { formatDayMonth, formatTimeRange } from '../../utils/dates';
+import { getSite } from '../../utils/consts';
+import { withBase } from '../../utils/slugify';
+
+export async function getStaticPaths() {
+	const speakers = await getList('speakers');
+	return speakers.map((speaker, index) => ({
+		params: { slug: speaker.data.id },
+		props: { speaker, previous: speakers[index - 1], next: speakers[index + 1] },
+	}));
+}
+
+interface Props {
+	speaker: CollectionEntry<'speakers'>;
+	previous?: CollectionEntry<'speakers'>;
+	next?: CollectionEntry<'speakers'>;
+}
+
+const { speaker, previous, next } = Astro.props;
+const { data } = speaker;
+const sessions = (await getSessions())
+	.map((session) => ({ session, position: session.data.presenters.findIndex((item) => item.speaker === data.id) }))
+	.filter((item) => item.position >= 0);
+const site = await getSite();
+const initials = data.name.split(/\s+/).map((part) => part[0]).filter(Boolean);
+---
+
+<PageLayout title={data.name} description={data.title ? `${data.name}: ${data.title}` : `${data.name}, presenter at ETMC 2026.`}>
+	<article class="max-w-4xl space-y-10 pt-12">
+		<a class="inline-flex items-center gap-1 text-sm text-muted hover:text-ink" href={withBase('/speakers/')}>
+			<Icon name="tabler:arrow-left" size={16} aria-hidden="true" /> All speakers
+		</a>
+		<header class="grid gap-8 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-center">
+			{data.avatar ? (
+				<Image class="aspect-square w-32 rounded-full border border-border object-cover" src={data.avatar} alt={data.name} width={256} />
+			) : (
+				<span class="monogram" aria-hidden="true">{`${initials[0] ?? ''}${initials.length > 1 ? initials[initials.length - 1] : ''}`}</span>
+			)}
+			<div class="space-y-3">
+				<p class="eyebrow">{[data.programme, data.affiliation].filter(Boolean).join(' · ')}</p>
+				<h1 class="page-title">{data.name}</h1>
+			</div>
+		</header>
+
+		{sessions.length > 0 && (
+			<div class="flex flex-wrap gap-3">
+				{sessions.map(({ session, position }) => (
+					<a class="presentation-slot" href={withBase(sessionHref(session))}>
+						<Icon name="tabler:presentation" size={18} class="text-highlight" aria-hidden="true" />
+						<span>
+							<span class="block font-semibold text-ink">{session.data.title} · Presentation {position + 1} of {session.data.presenters.length}</span>
+							<span class="block text-sm text-muted">
+								{site.eventDates[session.data.day - 1] ? formatDayMonth(site.eventDates[session.data.day - 1]!) : `Day ${session.data.day}`}, {formatTimeRange(session.data.startsAt, session.data.endsAt)} · {site.venue.room}, {site.venue.shortName}
+							</span>
+						</span>
+					</a>
+				))}
+			</div>
+		)}
+
+		{data.title && (
+			<section class="abstract space-y-5">
+				<header class="space-y-3">
+					<p class="eyebrow">Abstract</p>
+					<h2 class="font-display text-2xl font-semibold leading-snug text-ink sm:text-3xl">{data.title}</h2>
+					{data.keywords.length > 0 && (
+						<p class="flex flex-wrap items-center gap-2 text-sm">
+							<span class="font-semibold text-ink">Keywords:</span>
+							{data.keywords.map((keyword) => <span class="pill">{keyword}</span>)}
+						</p>
+					)}
+				</header>
+				{data.abstract.map((paragraph) => <p class="abstract-text">{paragraph}</p>)}
+				{data.references.length > 0 && (
+					<div class="space-y-2 border-t border-border pt-4">
+						<p class="text-sm font-semibold text-ink">References</p>
+						<ul class="grid list-none gap-2 p-0 text-sm text-muted">
+							{data.references.map((reference) => <li class="references-item">{reference}</li>)}
+						</ul>
+					</div>
+				)}
+			</section>
+		)}
+
+		{data.bio && (
+			<section class="space-y-3 border-t border-border pt-8">
+				<h2 class="text-xl font-semibold text-ink">About the speaker</h2>
+				<p class="text-muted leading-relaxed">{data.bio}</p>
+			</section>
+		)}
+
+		{sessions.length === 0 && (
+			<p class="text-muted">Presentation day and time will be announced in the <a class="text-accent underline" href={withBase('/program/')}>programme</a>.</p>
+		)}
+
+		<nav class="grid gap-4 border-t border-border pt-8 sm:grid-cols-2" aria-label="Other presenters">
+			{previous ? (
+				<a class="card" href={withBase(`/speakers/${previous.data.id}/`)}>
+					<p class="text-xs uppercase tracking-[0.2em] text-muted">← Previous</p>
+					<p class="mt-1 font-semibold text-ink">{previous.data.name}</p>
+				</a>
+			) : <span></span>}
+			{next && (
+				<a class="card text-right" href={withBase(`/speakers/${next.data.id}/`)}>
+					<p class="text-xs uppercase tracking-[0.2em] text-muted">Next →</p>
+					<p class="mt-1 font-semibold text-ink">{next.data.name}</p>
+				</a>
+			)}
+		</nav>
+	</article>
+</PageLayout>
+
+<style>
+	.monogram {
+		display: grid;
+		place-items: center;
+		width: 8rem;
+		height: 8rem;
+		border-radius: 999px;
+		background: linear-gradient(135deg, var(--color-yale), color-mix(in oklab, var(--color-yale) 45%, var(--color-cyan)));
+		color: var(--color-brand-contrast);
+		font-family: var(--font-display);
+		font-size: 2.4rem;
+		font-weight: 700;
+	}
+
+	:global(:root[data-theme='dark']) .monogram {
+		background: linear-gradient(135deg, var(--color-honey), color-mix(in oklab, var(--color-honey) 55%, var(--color-tomato)));
+	}
+
+	.abstract {
+		padding: 1.75rem;
+		border: 1px solid var(--color-border);
+		border-left: 3px solid var(--color-accent);
+		border-radius: 0 var(--radius-card) var(--radius-card) 0;
+		background: var(--color-surface);
+	}
+
+	.abstract-text {
+		margin: 0;
+		line-height: 1.75;
+		color: var(--color-ink);
+	}
+
+	.abstract-text + .abstract-text {
+		margin-top: 1rem;
+	}
+
+	@media (max-width: 640px) {
+		.abstract {
+			padding: 1.25rem;
+		}
+	}
+
+	.references-item {
+		padding-left: 1.5rem;
+		text-indent: -1.5rem;
+		overflow-wrap: anywhere;
+	}
+
+	.presentation-slot {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.75rem;
+		padding: 0.9rem 1.1rem;
+		border: 1px solid var(--color-border);
+		border-radius: 16px;
+		background: var(--color-surface);
+		transition: border-color 150ms ease, transform 150ms ease;
+	}
+
+	.presentation-slot:hover {
+		transform: translateY(-1px);
+		border-color: color-mix(in oklab, var(--color-accent) 45%, var(--color-border));
+	}
+</style>

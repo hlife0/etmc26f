@@ -1,0 +1,145 @@
+---
+import { getList } from '../utils/lists';
+import { Icon } from 'astro-icon/components';
+import PageLayout from '../layouts/PageLayout.astro';
+import ThemedPhoto from '../components/ThemedPhoto.astro';
+import Themes from '../components/Themes.astro';
+import { getSite } from '../utils/consts';
+
+const site = await getSite();
+// Only members with a confirmed name are shown; the section stays hidden until then.
+const committee = (await getList('committee')).map((entry) => entry.data).filter((member) => member.name !== 'To be announced');
+const faq = (await getList('faq')).map((entry) => entry.data);
+
+// The introduction follows "About the conference" in the official call for papers.
+---
+
+<PageLayout title="About" description={`About ${site.title}, the ${site.fullName} at HKUST.`}>
+	<section class="space-y-14 pt-12">
+		<section class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
+			<header class="space-y-5">
+				<p class="eyebrow">About {site.title}</p>
+				<h1 class="page-title">About the conference</h1>
+				<p class="lead">
+					{site.title}, the {site.ordinal && `${site.ordinal} `}{site.fullName}, is a focused academic gathering organised
+					by students of the LANG 2071 course at The Hong Kong University of Science and Technology, bringing
+					together a group of students to discuss current developments in education and technology innovation.
+				</p>
+				<p class="leading-relaxed text-muted">
+					The conference provides a collaborative environment for exchanging ideas and forward-looking
+					discussion on how digital tools influence the learning habits, expectations, and academic experiences
+					of Gen Z. It welcomes research and discussion on technology-enhanced pedagogy, digital literacy, and
+					the opportunities and challenges of integrating technology into education.
+				</p>
+				<p class="leading-relaxed text-muted">
+					Through open discussion and peer exchange, {site.title} aims to foster meaningful dialogue, build
+					academic networks and inspire innovative approaches to educational technology within and beyond the
+					university community.
+				</p>
+			</header>
+			<ThemedPhoto class="aspect-[4/3]" day="aboutDay" night="aboutNight" alt="The Lee Shau Kee Library at HKUST" altNight="Light trails of a tram on Hong Kong Island at night" />
+		</section>
+
+		<div class="border-t border-border pt-12">
+			<Themes />
+		</div>
+
+		<section id="organisers" class="scroll-mt-28 grid gap-8 border-t border-border pt-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+			<header class="space-y-3">
+				<p class="eyebrow">Organisers</p>
+				<h2 class="section-title">Organisers and acknowledgements</h2>
+			</header>
+			<div class="space-y-5">
+				<dl class="grid gap-0 border-t border-border">
+					<div class="grid gap-1 border-b border-border py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
+						<dt class="font-display font-semibold text-ink">Organised by</dt>
+						<dd class="text-muted">Students of LANG 2071{site.organisingUnit && <><br />{site.organisingUnit}</>}</dd>
+					</div>
+					<div class="grid gap-1 border-b border-border py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
+						<dt class="font-display font-semibold text-ink">Host</dt>
+						<dd class="text-muted">{site.venue.name}, {site.city}</dd>
+					</div>
+				</dl>
+				<p class="text-muted">
+					The Organising Committee thanks all speakers, and everyone who has contributed to {site.title}.
+				</p>
+			</div>
+		</section>
+
+		{committee.length > 0 && (
+		<section class="space-y-8 border-t border-border pt-12" aria-labelledby="committee-heading">
+			<header class="max-w-2xl space-y-3">
+				<p class="eyebrow">Organisation</p>
+				<h2 id="committee-heading" class="section-title">Organising committee</h2>
+			</header>
+			<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+				{committee.map((member) => (
+					<div class="card space-y-2">
+						<p class="eyebrow">{member.role}</p>
+						<p class="font-display text-lg font-semibold text-ink">{member.name}</p>
+						<p class="text-sm text-muted">{member.duties}</p>
+					</div>
+				))}
+			</div>
+		</section>
+		)}
+
+		<section id="contact" class="scroll-mt-28 grid gap-8 border-t border-border pt-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+			<header class="space-y-3">
+				<p class="eyebrow">Contact</p>
+				<h2 class="section-title">Get in touch</h2>
+			</header>
+			<div class="space-y-4">
+				<p class="text-muted">For enquiries about {site.title}, please email the Organising Committee.</p>
+				{site.registrationFee && <p class="text-muted">Registration fee: <span class="font-semibold text-ink">{site.registrationFee}</span></p>}
+				<div class="flex flex-wrap gap-3">
+					{site.links.register && (
+						<a class="button primary w-fit" href={site.links.register} target="_blank" rel="noopener noreferrer">Register</a>
+					)}
+					{site.links.contactEmail && (
+						<a class:list={['button w-fit', site.links.register ? 'secondary' : 'primary']} href={`mailto:${site.links.contactEmail}`}>
+							{site.links.contactEmail}
+						</a>
+					)}
+					{site.links.instagram && (
+						<a class="button secondary w-fit" href={site.links.instagram} target="_blank" rel="noopener noreferrer">
+							<Icon name="tabler:brand-instagram" size={16} aria-hidden="true" />Instagram
+						</a>
+					)}
+				</div>
+			</div>
+		</section>
+
+		<section id="faq" class="scroll-mt-28 space-y-8 border-t border-border pt-12">
+			<header class="max-w-2xl space-y-3">
+				<p class="eyebrow">FAQ</p>
+				<h2 class="section-title">Frequently asked questions</h2>
+			</header>
+			<div class="faq border-t border-border">
+				{faq.map((item) => (
+					<details class="border-b border-border">
+						<summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-display text-lg font-semibold text-ink">
+							{item.question}
+							<Icon name="tabler:plus" size={20} class="faq-icon shrink-0 text-accent" aria-hidden="true" />
+						</summary>
+						<p class="mt-0 mb-5 max-w-3xl text-muted">{item.answer}</p>
+					</details>
+				))}
+			</div>
+		</section>
+	</section>
+</PageLayout>
+
+<style>
+	details[open] :global(.faq-icon) {
+		transform: rotate(45deg);
+	}
+
+	:global(.faq-icon) {
+		transition: transform 200ms ease;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+</style>

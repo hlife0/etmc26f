@@ -1,0 +1,19 @@
+# Areas of focus, exactly as listed in the official LANG 2071 Fall 2026 call
+# for papers. Shown on the home page and the Call for Papers page.
+# icon: any Tabler icon name, see https://tabler.io/icons (prefix "tabler:").
+
+- id: ai-stem
+  title: Artificial Intelligence & STEM Education
+  icon: tabler:sparkles
+
+- id: digital-pedagogy
+  title: Digital Pedagogy & Student Outcomes
+  icon: tabler:school
+
+- id: student-experience
+  title: Student Experience and Wellbeing
+  icon: tabler:heart-handshake
+
+- id: other-topics
+  title: Other Topics Related to Education and Emerging Digital Technologies
+  icon: tabler:devices

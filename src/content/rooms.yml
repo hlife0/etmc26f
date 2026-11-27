@@ -1,0 +1,7 @@
+# Rooms used during the conference. Sessions refer to a room by its `id`.
+
+- id: main
+  name: Room 2126D
+  description: >-
+    Floor 2, Academic Building (Lift 19 or Lift 22). All sessions on 19, 24
+    and 26 November, 12:00–13:20.

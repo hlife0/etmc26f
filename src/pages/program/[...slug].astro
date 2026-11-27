@@ -1,0 +1,102 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+import PageLayout from '../../layouts/PageLayout.astro';
+import Prose from '../../components/Prose.astro';
+import { getPresenters, getSessions, sessionHref, sessionTypes, type Session } from '../../utils/sessions';
+import GuestCard from '../../components/GuestCard.astro';
+import { getSite } from '../../utils/consts';
+import { formatDayMonth, formatTimeRange } from '../../utils/dates';
+import { withBase } from '../../utils/slugify';
+
+export async function getStaticPaths() {
+	const sessions = await getSessions();
+	return sessions.map((session, index) => ({
+		params: { slug: session.id },
+		props: { session, previous: sessions[index - 1], next: sessions[index + 1] },
+	}));
+}
+
+interface Props {
+	session: Session;
+	previous?: Session;
+	next?: Session;
+}
+
+const { session, previous, next } = Astro.props;
+const { data } = session;
+const { Content } = await render(session);
+const site = await getSite();
+const room = (await getCollection('rooms')).find((entry) => entry.data.id === data.room)?.data;
+const presenters = await getPresenters(session);
+const type = sessionTypes[data.type];
+---
+
+<PageLayout title={data.title} description={data.description}>
+	<article class="max-w-4xl space-y-10 pt-12">
+		<header class="space-y-4">
+			<a class="flex w-fit items-center gap-1 text-sm text-muted hover:text-ink" href={withBase('/program/')}>
+				<Icon name="tabler:arrow-left" size={16} aria-hidden="true" /> Programme
+			</a>
+			<p class="eyebrow inline-flex items-center gap-2">
+				<Icon name={type.icon} size={14} aria-hidden="true" />{type.label}
+			</p>
+			<h1 class="page-title">{data.title}</h1>
+			{data.talkTitle && <p class="font-display text-2xl font-semibold italic leading-snug text-ink">“{data.talkTitle}”</p>}
+			<p class="lead">{data.description}</p>
+			<div class="flex flex-wrap gap-2 pt-1">
+				<span class="pill"><Icon name="tabler:calendar" size={14} aria-hidden="true" />Day {data.day}{site.eventDates[data.day - 1] && ` · ${formatDayMonth(site.eventDates[data.day - 1]!)}`}</span>
+				<span class="pill"><Icon name="tabler:clock" size={14} aria-hidden="true" />{formatTimeRange(data.startsAt, data.endsAt)} HKT</span>
+				{room && <span class="pill"><Icon name="tabler:map-pin" size={14} aria-hidden="true" />{room.name}</span>}
+				{data.chair && <span class="pill">Chair: {data.chair}</span>}
+			</div>
+		</header>
+
+		<Prose><Content /></Prose>
+
+		{data.guests.length > 0 && (
+			<section class="space-y-4">
+				<h2 class="text-2xl font-semibold text-ink">{data.guests.length > 1 ? 'Speakers' : 'Speaker'}</h2>
+				<div class="grid gap-4">
+					{data.guests.map((guest) => (
+						<div class="card"><GuestCard guest={guest} size="lg" full /></div>
+					))}
+				</div>
+			</section>
+		)}
+
+		{presenters.length > 0 && (
+			<section class="space-y-4">
+				<h2 class="text-2xl font-semibold text-ink">Running order</h2>
+				<ol class="grid gap-3 p-0 list-none">
+					{presenters.map((person, index) => (
+						<li class="card flex gap-4 p-4!">
+							<span class="font-display text-lg font-bold text-accent">{index + 1}</span>
+							<div>
+								{person.id
+									? <a class="font-semibold text-ink underline decoration-border underline-offset-4 hover:decoration-current" href={withBase(`/speakers/${person.id}/`)}>{person.name}</a>
+									: <p class="mb-0 font-semibold text-ink">{person.name}</p>}
+								{person.title && <p class="mb-0 text-sm text-muted">{person.title}</p>}
+							</div>
+						</li>
+					))}
+				</ol>
+			</section>
+		)}
+
+		<nav class="grid gap-4 border-t border-border pt-8 sm:grid-cols-2" aria-label="Other sessions">
+			{previous ? (
+				<a class="card group" href={withBase(sessionHref(previous))}>
+					<p class="text-xs uppercase tracking-[0.2em] text-muted">← Previous · Day {previous.data.day}, {previous.data.startsAt}</p>
+					<p class="mt-1 mb-0 font-semibold text-ink">{previous.data.title}</p>
+				</a>
+			) : <span></span>}
+			{next && (
+				<a class="card group text-right" href={withBase(sessionHref(next))}>
+					<p class="text-xs uppercase tracking-[0.2em] text-muted">Next · Day {next.data.day}, {next.data.startsAt} →</p>
+					<p class="mt-1 mb-0 font-semibold text-ink">{next.data.title}</p>
+				</a>
+			)}
+		</nav>
+	</article>
+</PageLayout>

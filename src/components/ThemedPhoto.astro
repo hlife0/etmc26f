@@ -1,0 +1,67 @@
+---
+// A day photo for the light theme and a night photo for the dark theme.
+// The hidden one is lazy-loaded and display:none, so browsers skip it.
+import { Image } from 'astro:assets';
+import PhotoCredit from './PhotoCredit.astro';
+import { photos, type PhotoId } from '../utils/photos';
+
+interface Props {
+	day: PhotoId;
+	night: PhotoId;
+	alt: string;
+	/** Alt text for the night photo, if it shows something different. */
+	altNight?: string;
+	class?: string;
+	width?: number;
+	credit?: boolean;
+}
+
+const { day, night, alt, altNight = alt, class: className, width = 1600, credit = true } = Astro.props;
+---
+
+<figure class:list={['themed-photo', className]}>
+	<Image class="only-day" src={photos[day]} alt={alt} width={width} loading="lazy" />
+	<Image class="only-night" src={photos[night]} alt={altNight} width={width} loading="lazy" />
+	{credit && (
+		<figcaption>
+			<PhotoCredit id={day} class="only-day" />
+			<PhotoCredit id={night} class="only-night" />
+		</figcaption>
+	)}
+</figure>
+
+<style>
+	.themed-photo {
+		position: relative;
+		margin: 0;
+		overflow: hidden;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-card);
+		background: color-mix(in oklab, var(--color-ink) 6%, var(--color-surface));
+	}
+
+	.themed-photo :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	figcaption {
+		position: absolute;
+		right: 0.75rem;
+		bottom: 0.6rem;
+		padding: 0.15rem 0.55rem;
+		border-radius: 999px;
+		background: rgb(0 0 0 / 45%);
+		color: rgb(255 255 255 / 88%);
+		font-size: 0.68rem;
+		-webkit-backdrop-filter: blur(6px);
+		backdrop-filter: blur(6px);
+	}
+
+	figcaption :global(a) {
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+</style>

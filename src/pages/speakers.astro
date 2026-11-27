@@ -1,0 +1,55 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import InvitedSpeakers from '../components/InvitedSpeakers.astro';
+import PresenterGrid from '../components/PresenterGrid.astro';
+import { getList } from '../utils/lists';
+import { getSite } from '../utils/consts';
+import { countPresenters } from '../utils/sessions';
+import { withBase } from '../utils/slugify';
+
+const site = await getSite();
+const profiles = (await getList('speakers')).length;
+// The programme is the authority on how many people present; profiles may lag behind.
+const presenters = Math.max(await countPresenters(), profiles);
+---
+
+<PageLayout title="Speakers" description={`The invited speakers and ${presenters} presenters of ${site.title}.`}>
+	<section class="space-y-12 pt-12">
+		<header class="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-end">
+			<div class="max-w-3xl space-y-4">
+				<p class="eyebrow">Speakers · {site.title}</p>
+				<h1 class="page-title">Meet the speakers</h1>
+				<p class="lead">
+					{site.title} opens with a keynote speech and a panel discussion by invited speakers from HKUST,
+					followed by four sessions of 3-Minute Thesis presentations in which {presenters} undergraduate
+					researchers from across the university present their work.
+				</p>
+			</div>
+			<div class="flex flex-wrap gap-3 lg:justify-end">
+				<a class="button secondary" href={withBase('/program/')}>See the programme</a>
+			</div>
+		</header>
+
+		<section class="space-y-6">
+			<header class="space-y-2">
+				<p class="eyebrow">Invited speakers</p>
+				<h2 class="section-title">Opening, keynote and panel</h2>
+			</header>
+			<InvitedSpeakers />
+		</section>
+
+		<section class="space-y-8 border-t border-border pt-12">
+			<header class="max-w-3xl space-y-2">
+				<p class="eyebrow">Presenters</p>
+				<h2 class="section-title">Student presenters</h2>
+				<p class="text-muted">
+					Presenters are listed by session, in running order, with the title of their conference abstract.
+					Full session details are in the{' '}
+					<a class="text-accent underline" href={withBase('/program/')}>programme</a>.
+					{profiles < presenters && ' Further presenter profiles will be added.'}
+				</p>
+			</header>
+			<PresenterGrid />
+		</section>
+	</section>
+</PageLayout>

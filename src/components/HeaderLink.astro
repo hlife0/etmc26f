@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { withBase } from '../utils/slugify';
+
+type Props = HTMLAttributes<'a'> & {
+	activeClass?: string;
+};
+
+const { href, class: className, activeClass = 'text-ink', ...props } = Astro.props;
+
+const pathname = Astro.url.pathname.replace(/\/$/, '');
+const newhref = href ? withBase(String(href)) : withBase('/');
+const target = newhref.replace(/\/$/, '');
+// A section stays highlighted on its detail pages, e.g. /program/keynote/.
+const isActive = target !== withBase('') && (pathname === target || pathname.startsWith(`${target}/`));
+---
+
+<a href={newhref} class:list={[className, isActive && activeClass]} aria-current={isActive ? 'page' : undefined} {...props}>
+	<slot />
+</a>

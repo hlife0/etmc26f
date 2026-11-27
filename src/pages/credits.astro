@@ -1,0 +1,76 @@
+---
+import { getList } from '../utils/lists';
+import { Image } from 'astro:assets';
+import PageLayout from '../layouts/PageLayout.astro';
+import { photos, type PhotoId } from '../utils/photos';
+
+const credits = (await getList('photos')).map((entry) => entry.data);
+
+const software = [
+	{ name: 'Summit', by: 'Rodrigo Cortez', license: 'BSD 3-Clause', href: 'https://github.com/roicort/summit', note: 'The site template this website is built on.' },
+	{ name: 'Astro', by: 'The Astro Technology Company', license: 'MIT', href: 'https://astro.build', note: 'Static site framework.' },
+	{ name: 'Tailwind CSS', by: 'Tailwind Labs', license: 'MIT', href: 'https://tailwindcss.com', note: 'Styling.' },
+	{ name: 'Jost', by: 'Owen Earl (indestructible type*)', license: 'SIL Open Font License 1.1', href: 'https://fontsource.org/fonts/jost', note: 'Typeface modelled on Futura, self-hosted via Fontsource. Devices with Futura installed use Futura for headings.' },
+	{ name: 'Tabler Icons', by: 'Paweł Kuna', license: 'MIT', href: 'https://tabler.io/icons', note: 'Icons.' },
+	{ name: 'Pagefind', by: 'CloudCannon', license: 'MIT', href: 'https://pagefind.app', note: 'Site search.' },
+];
+---
+
+<PageLayout title="Credits" description="Photo credits, licences and the open-source software behind the ETMC 2026 website.">
+	<section class="space-y-14 pt-12">
+		<header class="max-w-3xl space-y-4">
+			<p class="eyebrow">Credits</p>
+			<h1 class="page-title">Photos and software</h1>
+			<p class="lead">
+				This site uses only openly licensed photos and open-source software. Thank you to the
+				photographers and developers who share their work. Photos were resized and recompressed for
+				the web; no other changes were made unless noted.
+			</p>
+		</header>
+
+		<section class="space-y-6">
+			<h2 class="section-title">Photos</h2>
+			<div class="grid gap-5 md:grid-cols-2">
+				{credits.map((photo) => (
+					<article class="card grid gap-4 sm:grid-cols-[9rem_minmax(0,1fr)]">
+						<Image class="aspect-[4/3] w-full rounded-xl object-cover" src={photos[photo.id as PhotoId]} alt={photo.title} width={320} />
+						<div class="space-y-1 text-sm">
+							<p class="font-semibold text-ink">{photo.title}</p>
+							<p class="text-muted">by {photo.author}</p>
+							<p class="text-muted">
+								Licence: {photo.licenseUrl ? <a class="underline" href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.license}</a> : photo.license}
+							</p>
+							<p class="text-muted">Used on: {photo.usedOn}</p>
+							<p class="text-subtle">{photo.changes}</p>
+							<a class="inline-block pt-1 text-accent underline" href={photo.sourceUrl} target="_blank" rel="noopener noreferrer">Original photo</a>
+						</div>
+					</article>
+				))}
+			</div>
+		</section>
+
+		<section class="space-y-3">
+			<h2 class="section-title">Speaker photos</h2>
+			<p class="max-w-3xl text-muted">
+				Photographs of the invited speakers were provided by the speakers or are from their profile pages
+				on HKUST websites, which are linked from each speaker’s entry in the programme.
+			</p>
+		</section>
+
+		<section class="space-y-6">
+			<h2 class="section-title">Software and fonts</h2>
+			<div class="grid gap-x-8 border-t border-border md:grid-cols-2">
+				{software.map((item) => (
+					<div class="border-b border-border py-4">
+						<p class="font-semibold text-ink"><a class="hover:underline" href={item.href} target="_blank" rel="noopener noreferrer">{item.name}</a> <span class="pill ml-1">{item.license}</span></p>
+						<p class="text-sm text-muted">{item.by}. {item.note}</p>
+					</div>
+				))}
+			</div>
+			<p class="text-sm text-muted">
+				The site’s source code is released under the BSD 3-Clause licence, keeping the original Summit
+				copyright notice. This licence covers the source code only, not the ETMC 2026 logo or the photos.
+			</p>
+		</section>
+	</section>
+</PageLayout>

@@ -1,0 +1,1146 @@
+# Student presenters, in alphabetical order of family name. Each has a page at
+# /speakers/<id>/; the programme (src/content/sessions/) lists them by id.
+#
+#   id:          lower-case, no spaces; used in the page address
+#   name:        as the presenter writes it (official names from the course
+#                list for presenters without a bio)
+#   title:       the title of the presenter's conference abstract, exactly as
+#                submitted
+#   programme:   year and major (optional)
+#   bio:         the presenter's own speaker bio (optional)
+#   keywords:    abstract keywords
+#   abstract:    the abstract text, one item per paragraph, exactly as submitted
+#   references:  references listed in the abstract, if any
+#   avatar:      optional square photo, e.g. ../assets/speakers/jane-doe.jpg
+
+- id: barakat-allie
+  name: Allie Barakat
+  programme: Year 3 · Physics
+  title: "Fragile Understanding: Unchecked AI Solutions and Independent Physics Reasoning among Gen Z STEM Students"
+  bio: >-
+    Allie Barakat is a third-year undergraduate majoring in Physics at the
+    Hong Kong University of Science and Technology. They are interested in
+    physics education, assessment design, and the evaluation of AI-assisted
+    learning tools. Their current project examines how first-year STEM
+    students' use of unchecked AI-generated solutions relates to their
+    independent written reasoning and the pedagogical implications for STEM
+    education.
+  keywords: ["Generative AI", "STEM education", "Unchecked AI use", "DC circuits", "Written reasoning"]
+  abstract:
+    - >-
+      Generative AI has become embedded in Gen Z students' examination
+      preparation, raising questions about whether it strengthens independent
+      reasoning or replaces it. In Hong Kong, the HKDSE Physics grade is
+      commonly treated as evidence of physics understanding, yet students who
+      relied on unchecked AI-generated solutions during preparation may not
+      have developed the reasoning this credential implies.
+    - >-
+      This study examines how first-year STEM undergraduates used AI-generated
+      physics solutions during HKDSE preparation. It asks whether using such
+      solutions without independent checking relates to unaided DC circuit
+      performance and written reasoning quality. Sixteen students at the Hong
+      Kong University of Science and Technology completed a questionnaire
+      measuring distinct AI-use activities, then solved two conceptual circuit
+      problems and wrote explanations of their reasoning, which were scored
+      against a rubric.
+    - >-
+      Preliminary findings suggest that more frequent unchecked AI use
+      correlated with weaker explanation scores (ρ = -0.56, p = 0.03).
+      Students reporting unchecked use (n = 5) scored a median of 2.5/12,
+      compared with 8/12 among those reporting never (n = 11). Higher HKDSE
+      grades accompanied both stronger performance and less unchecked use. The
+      small sample and short task constrain interpretation, but the pattern
+      suggests correct answers may mask fragile understanding.
+    - >-
+      By measuring reasoning directly rather than relying on students'
+      self-reported AI habits, this study contributes methodologically to AI
+      and STEM education research. It also identifies a practical focus for
+      AI-integrated learning among Gen Z students: encouraging them to check
+      and explain AI-generated solutions rather than accept them uncritically.
+
+- id: chan-chung-yu
+  name: Chung Yu Chan
+  programme: Year 2 · Global Business
+  title: "From Anxiety to Agility: The Role of AI Self-Efficacy in Shaping Gen Z Confidence in Graduate Employability"
+  bio: >-
+    Chan Chung Yu (Daphne) is a second-year undergraduate student pursuing
+    Global Business at the Hong Kong University of Science and Technology
+    (HKUST). Her research interests center on digital literacy, technological
+    adaptation, and how generational shifts intersect with business practices.
+    Combining her consulting background in consumer behavior research with her
+    current role as Assistant Director of Client Engagement at the
+    International Consulting Club, Daphne bridges strategic market insights
+    with empirical research to explore how artificial intelligence
+    self-efficacy shapes modern graduate employability.
+  keywords: ["AI Self-Efficacy", "Perceived Employability", "Business Education", "Career Anxiety", "Technological Disruption"]
+  abstract:
+    - >-
+      Accelerating enterprise adoption of AI technologies has created acute
+      career anxiety among Gen Z undergraduates navigating the
+      classroom-to-workplace transition. While educators and institutions
+      endeavor to adapt their curricula, these efforts are constrained by a
+      limited understanding of the cognitive correlation between perceived AI
+      proficiency and employment confidence, leaving ambiguity in designing
+      targeted career counselling and support systems.
+    - >-
+      This study adopted a mixed-methods approach to explore how the three
+      distinct dimensions of AI Self-Efficacy (AISE) contribute to internal
+      workplace readiness and external market competitiveness in Hong Kong’s
+      business sector. Survey data collected from a sample of 35
+      undergraduates revealed a strong, positive Spearman correlation between
+      composite AISE and internal employability, with AI integration in
+      task-specific execution serving as the primary driver. Complementary
+      semi-structured interviews established that AI deployment in proactive
+      self-learning further enhances external employability by building
+      optimistic outlooks toward career mobility and non-traditional business
+      roles such as tech entrepreneurship.
+    - >-
+      The findings indicate that AISE acts as both a vital cognitive buffer
+      and a strategic competitive differentiator against technological
+      disruption. For Gen Z undergraduates preparing to enter an AI-augmented
+      business landscape, this study offers a structured framework to achieve
+      career clarity by developing a synergistic co-working relationship with
+      AI technologies. Pedagogically, the results outline a blueprint to embed
+      task-based training and self-directed learning modules into holistic
+      student development initiatives to effectively empower undergraduates in
+      job acquisition.
+
+- id: choi-lok-yin
+  name: Lok Yin Choi
+  programme: Year 3 · Civil Engineering
+  title: "Beyond the Streak: Hong Kong University Students’ Perceptions of Duolingo, Motivation, and Learning"
+  bio: >-
+    CHOI Lok Yin is a third-year Civil Engineering undergraduate at HKUST. Her
+    academic interests include educational technology, language learning, and
+    digital approaches to education. She also works as a private English tutor
+    and serves as Chairperson of The University Choir, HKUSTSU in the year of
+    2025-2026, combining her interests in education with experience in
+    communication, leadership, and student engagement. Her current research
+    examines how Hong Kong university students perceive Duolingo's
+    streak-and-reward mechanism in language learning motivation.
+  keywords: ["Duolingo", "gamification", "language-learning motivation", "student wellbeing", "Gen Z"]
+  abstract:
+    - >-
+      Gamified language-learning applications promise sustained engagement.
+      However, maintaining virtual achievements may not reflect motivation for
+      meaningful learning. This study examines how Hong Kong university
+      students perceive Duolingo’s streak-and-reward mechanism. Focusing on
+      its motivational value, emotional pressures, and perceived educational
+      relevance. A mixed-methods approach was used. Combining a five-point
+      Likert questionnaire completed by 21 students with Duolingo experience,
+      and four selected semi-structured interviews. Questionnaire responses
+      were analysed descriptively, while thematic analysis was used for
+      interview transcripts and open-ended responses.
+    - >-
+      Respondents rated the mechanism’s overall motivational influence
+      positively (M = 3.60, SD = 0.92), whereas perceptions of streaks (M =
+      3.23) and rewards (M = 3.12) were generally neutral. Five themes
+      surfaced: motivation through gamification, achievement and progress,
+      pressure and anxiety, limited perceived learning despite increased
+      motivation, and rejection of gamification. Streaks encouraged regular
+      participation, and rewards gave users a sense of accomplishment. Yet
+      some participants felt forced, feared losing accumulated progress, or
+      dismissed virtual achievements. Participants also distinguished
+      continued app use from perceived language development.
+    - >-
+      Addressing the theme, Navigating Education in the Digital Age: Gen Z
+      Perspectives, this exploratory study links digital learning habits with
+      student wellbeing. Its contribution is locally situated. Its focus on
+      the account of the tension between motivational engagement and perceived
+      educational value, rather than evidence of proficiency gains. Educators
+      should pair engagement indicators with learning goals, while designers
+      could offer flexible streaks and adjustable reminders to reduce
+      pressure.
+
+- id: chung-ka-pak
+  name: Ka Pak Chung
+  programme: Year 3 · Physics, International Research Enrichment Track
+  title: "Mother Tongue, English, or Both? Language Choices in Undergraduates' Generative AI Use"
+  bio: >-
+    CHUNG Ka Pak is a third-year Physics undergraduate in the International
+    Research Enrichment (IRE) Track at the Hong Kong University of Science and
+    Technology (HKUST). His academic interests include biophysics and
+    computational modelling. His undergraduate research involves studying
+    lipid droplet dynamics in living cells and developing computational models
+    of neural-field dynamics. He also has experience teaching English, science
+    and mathematics to small groups of secondary school students. His current
+    research examines how HKUST undergraduates choose languages for prompts
+    and requested responses when using generative AI across different
+    coursework tasks, exploring the role of language in AI-assisted learning.
+  keywords: ["Generative AI", "Language Choice", "Higher Education", "Gen Z", "Multilingual Learning"]
+  abstract:
+    - >-
+      At English-medium universities in Hong Kong, students increasingly use
+      generative artificial intelligence (GenAI) for multilingual coursework
+      support. While studies of machine translation illuminate students’
+      language-related needs, they offer limited insight into GenAI
+      interactions, where users can select both prompt and requested-response
+      languages across diverse tasks. This study examines how HKUST
+      undergraduates make these choices and what difficulties they encounter,
+      contributing a task-specific perspective to discussions of Gen Z’s
+      digital learning practices.
+    - >-
+      An October 2026 bilingual online survey yielded 38 eligible responses
+      from undergraduates who had used GenAI for coursework. Participants
+      reported usual prompt and requested-response languages for reading,
+      drafting, language checking, translation, and revision. We summarized
+      task-level distributions, calculated each respondent’s proportion of
+      applicable tasks using English-only prompts, and grouped open-ended
+      responses into themes.
+    - >-
+      English-only prompts predominated in drafting (61.1%) and checking
+      (52.9%), whereas both/mixed/task-dependent choices were most common in
+      translation (56.5%) and revision (48.1%). Flexible requested-response
+      choices were especially common for translation (65.2%). The English-only
+      prompt proportion was higher, descriptively, among respondents with
+      greater self-rated English ability and more frequent GenAI use. Habit
+      (76.3%) and ease of understanding (68.4%) were common reasons for
+      language choice. Respondents also reported unnatural translations,
+      inconsistent language presentation, and unclear technical terminology.
+    - >-
+      These findings suggest that GenAI language choices reflect different
+      academic purposes and practical needs rather than a single language
+      preference. For educators, supporting task-sensitive prompting and
+      clearer multilingual explanations may help students navigate GenAI’s
+      opportunities and limitations.
+
+- id: fung-belen
+  name: Belén Fung
+  programme: Final year · Integrative Systems and Design
+  title: "Navigating Gamified Learning: Gen Z Students’ Enjoyment of Quizlet in Digital Education"
+  bio: >-
+    Belén Fung is a final-year undergraduate student in Integrative Systems
+    and Design at the Hong Kong University of Science and Technology (HKUST).
+    Her academic interests span technology, design, business, and user
+    experience. She has worked on interdisciplinary projects involving digital
+    products, user research, and technology-driven learning and is
+    particularly interested in user-centered product design and how technology
+    can better respond to people’s needs. Her current research examines how
+    gamified features in Quizlet relate to undergraduate students’ enjoyment
+    of academic learning.
+  keywords: ["Quizlet", "gamification", "academic enjoyment", "Gen Z", "digital learning"]
+  abstract:
+    - >-
+      As Gen Z students increasingly learn through digital platforms, the way
+      these tools are designed can shape not only how students study but also
+      how they experience learning. Gamification is now common in educational
+      technology, yet students may not respond to every gamified feature in
+      the same way. Research on Quizlet has largely focused on achievement and
+      language learning, leaving its relationship with students’ enjoyment of
+      academic learning less explored. This study therefore examined whether
+      undergraduate students who viewed Quizlet’s gamified elements more
+      positively also reported greater enjoyment of academic learning.
+    - >-
+      Thirty-seven undergraduate students completed a questionnaire measuring
+      their perceptions of Quizlet’s gamified elements, their general academic
+      enjoyment, and how individual features affected that enjoyment.
+      Open-ended responses were also collected to explore why particular
+      features increased or reduced enjoyment. A Pearson correlation showed a
+      moderate positive relationship between perceptions of Quizlet’s gamified
+      elements and academic enjoyment, r(35) = .39, p = .016. However,
+      responses differed across features. Progress and achievement indicators
+      received the most positive ratings, while competition and timed
+      activities produced more mixed reactions. Some students found these
+      features motivating, whereas others associated them with stress or
+      pressure.
+    - >-
+      These findings suggest that gamification should not be treated as a
+      single design strategy. For educators and designers developing digital
+      learning experiences for Gen Z students, the more useful question may be
+      which features support enjoyment and under what conditions. In this
+      study, visible progress appeared more consistently positive, while
+      competitive and time-based elements produced more varied responses.
+
+- id: gurung-anyol
+  name: Anyol Gurung
+  programme: Year 3 · Physics
+  title: "Evaluating AI-Assisted Grading in HKDSE Economics: Integration of Algorithmic Accuracy with Gen Z Student Trust"
+  bio: >-
+    Anyol Gurung is a Year 3 Physics undergraduate Student at the Hong Kong
+    University of Science and Technology. His research lies on the technology
+    used in education, generative AI and academic assessment in secondary
+    level education. His most recent project explores the feasibility of
+    AI-assisted grading systems in the HKDSE Economics Examination, focusing
+    on accuracy, methodology of practice, and student trust and motivation.
+    With this study, Anyol Gurung hopes to build a reliable AI-assisted
+    grading system making the workload of students and teachers easier.
+  keywords: ["AI-assisted grading", "HKDSE Economics", "student trust", "Expectation-Confirmation Model", "human-led"]
+  abstract:
+    - >-
+      High-stakes public examinations in Hong Kong face operational pressure
+      from heavy marking volumes and inter-rater variability in essay-type
+      questions. Despite AI's quick execution of tasks, we do not fully
+      understand the trust and perception of AI in students. There is little
+      research regarding whether fair and accurate grading helps build student
+      trust in bilingual exams. Using the Trust in Automation framework and
+      Expectation-Confirmation Model, this study examines how AI-assisted
+      grading would perform in HKDSE Economics Exam Paper 2.
+    - >-
+      We compared three AI Models, Gemini 2.5 Flash, GPT-5-mini, and GPT-4o,
+      against human grading standards. We tested these models on 60
+      handwritten student papers across 180 sub-question grading points.
+      Afterwards, we surveyed 29 HKDSE students to evaluate their trust in the
+      grading of the models and their thoughts on the fairness.
+    - >-
+      GPT-5-mini and Gemini 2.5, the lightweight models, outperformed GPT-4o
+      in the AI-Human grading alignment, but both GPT models exhibited
+      text-recognition errors in handwritten Chinese characters which revealed
+      serious fairness issues. More importantly, students elaborated that they
+      do not want AI grading their papers without a teacher supervising its
+      work. This proves that fully automated grading is currently an unviable
+      option for public examinations. With this research, we hope to implement
+      a human-led approach to AI-grading which reduces the workload of
+      teachers and resolves the limitations or hallucinations of language
+      models, in order to improve student trust. The framework would help
+      teachers maintain academic integrity and gain Gen Z student trust in
+      AI-“assisted” grading of public examinations.
+
+- id: kam-chin-cheung
+  name: Chin Cheung Kam
+  programme: Undergraduate student
+  title: "Unchecked AI Use and Independent Physics Reasoning among Gen Z STEM Students"
+  bio: >-
+    KAM Chin Cheung is an undergraduate student at the Hong Kong University of
+    Science and Technology (HKUST), with interests in physics, artificial
+    intelligence and education. He is particularly interested in how students
+    can use emerging technologies while developing independent thinking and
+    problem-solving skills. His current research explores AI use in physics
+    learning, focusing on students’ habits of checking generated solutions and
+    explaining their own reasoning.
+  keywords: ["generative AI", "critical evaluation", "physics education", "independent reasoning", "Gen Z"]
+  abstract:
+    - >-
+      Generative AI gives Gen Z learners worked solutions to physics problems.
+      However, correct answers may conceal difficulties explaining the
+      underlying reasoning. This study examined whether using AI solutions
+      without checking their reasoning was associated with physics performance
+      at university entry. Sixteen first-year STEM students at a Hong Kong
+      university completed a questionnaire. They recalled AI use during
+      secondary school examination preparation, including whether they checked
+      reasoning. They answered two supervised circuit problems without
+      assistance. Answer correctness and written explanations were scored
+      separately. Analysis used descriptive statistics and Spearman
+      correlations with exact permutation tests.
+    - >-
+      The five students reporting unchecked use had a median total score of
+      2.5/12, compared with 8/12 among eleven reporting Never. More frequent
+      unchecked use was associated with lower explanation scores for the first
+      problem (ρ=−.556, unadjusted p=.030). In the first problem, thirteen of
+      thirty-six correct predictions lacked a credited explanation. Other AI
+      activities showed less conclusive associations. Higher examination
+      grades were associated with higher task scores and less unchecked use.
+    - >-
+      This study links students’ reported checking habits to their
+      demonstrated written reasoning, offering evidence beyond perceptions of
+      AI’s usefulness. Comparing these measures distinguishes successful
+      answer selection from students’ ability to justify their answers without
+      relying on generated explanations. The small observational sample and
+      two circuit problems limit conclusions about general physics ability or
+      causal effects. Nevertheless, the findings identify critical evaluation
+      as a practical focus for Gen Z digital literacy. They highlight the
+      value of asking students to check generated solutions and explain their
+      reasoning independently.
+
+- id: lee-qmin
+  name: Qmin Lee
+  programme: Final year · Chemical Engineering, Extended Major in AI
+  title: "Faster Drafts, Less Work? GenAI and Course Preparation among Language and STEM Educators at a Hong Kong University"
+  bio: >-
+    Qmin is a final-year Chemical Engineering student with an Extended Major
+    in AI at the Hong Kong University of Science and Technology (HKUST). His
+    interests span artificial intelligence, engineering, and digital learning,
+    bringing a technical perspective to how emerging technologies are used in
+    education. Through developing presentations and supporting educational
+    video production, he has gained practical experience in communicating
+    technical concepts through digital media. His current research explores
+    how generative AI reshapes course preparation for language and STEM
+    educators, examining both its potential to save time and the demands it
+    creates for teaching.
+  keywords: ["Generative AI", "Course preparation", "Educator workload", "Teaching practices", "Hong Kong higher education"]
+  abstract:
+    - >-
+      As education in Hong Kong becomes increasingly digital, educators are
+      using generative AI (GenAI) to prepare teaching materials, often
+      expecting it to reduce their workload. However, faster content
+      generation can still require substantial checking and revision, raising
+      questions about its effect on the whole preparation process. Previous
+      studies have examined language and engineering educators in different
+      institutional settings, offering limited insight into how their
+      experiences compare within the same university.
+    - >-
+      This study compared these perceptions through semi-structured interviews
+      with three language educators and three STEM educators from the
+      Department of Chemical and Biological Engineering at a Hong Kong
+      university, using inductive thematic analysis. Three themes emerged:
+      educators retained a gatekeeping role by checking and revising
+      AI-generated materials, struggled to prompt AI to meet specific teaching
+      needs, and undertook new preparation tasks made possible by AI’s
+      capabilities. Both groups described time savings alongside work needed
+      to make AI output suitable for teaching. Specific difficulties included
+      pronunciation and naturalness issues in target-language materials among
+      language educators and technical inaccuracies in diagrams among STEM
+      educators. These accounts showed differences in preparation demands but
+      no clear pattern indicating greater overall workload reduction in either
+      group. By examining both the opportunities and limitations of AI in
+      everyday teaching practices, the study suggests that universities should
+      support educators in checking and adapting AI output while recognizing
+      the new work that adoption can introduce.
+
+- id: lee-seungtae
+  name: Seungtae Lee
+  programme: Final year · Chemical Engineering
+  title: "Language and STEM Educators’ Perceptions of Generative AI’s Impact on Course-Preparation Workload in Hong Kong"
+  bio: >-
+    LEE Seungtae is a final-year Chemical Engineering student at the Hong Kong
+    University of Science and Technology (HKUST). He has research experience
+    in perovskite solar cells through UROP. For his final-year thesis, he is
+    now working on electrolytes for lithium-sulfur batteries. He is also
+    interested in the use of AI in education. His current research in this
+    area examines language and STEM educators’ perceptions of generative AI’s
+    impact on their course-preparation workload at a university in Hong Kong.
+  keywords: ["generative AI", "course preparation", "educator workload", "disciplinary differences", "higher education"]
+  abstract:
+    - >-
+      Educators increasingly use generative artificial intelligence (GenAI) to
+      prepare courses. Previous studies indicate that GenAI saves time in some
+      preparation tasks while increasing workload elsewhere through checking
+      and repair. However, these studies either focused on single disciplines
+      or pooled educators across disciplines. As a result, little is known
+      about how perceptions of GenAI’s impact on course preparation differ
+      between disciplines. This study focuses on language and STEM, which
+      differ greatly in nature. The study examines the similarities and
+      differences in how educators in these two disciplines perceive GenAI’s
+      impact on course-preparation workload at a university in Hong Kong. We
+      conducted inductive thematic analysis on semi-structured interviews with
+      three educators from each group. The interviews focused on specific
+      recent preparation tasks.
+    - >-
+      Both groups used GenAI mainly for drafting and kept final judgement
+      themselves (‘GenAI drafts, educators still judge’). They reported time
+      savings as well as extra checking and editing. GenAI use also added
+      preparation tasks in both groups (‘GenAI widens what preparation
+      includes’). Some educators used GenAI to create additional learning
+      activities and teaching videos. Others took extra care in designing
+      assessments because of students’ GenAI use. However, the groups differed
+      in where GenAI output was unreliable, namely technical diagrams for STEM
+      educators and target language output for language educators (‘Not
+      everything can be prompted’). These findings indicate that time savings
+      alone do not reflect GenAI’s full impact on course-preparation workload.
+      In practice, educators can navigate GenAI by focusing their checking on
+      output types that are unreliable in their discipline.
+
+- id: li-eugene
+  name: Eugene Li
+  programme: Year 2 · BBA in Global Business
+  title: "Does Quizlet Make Learning More Enjoyable? Undergraduates' Feature Perceptions and Academic Enjoyment"
+  bio: >-
+    Eugene Li is a second-year undergraduate student pursuing a BBA in Global
+    Business at the Hong Kong University of Science and Technology. Her
+    research interests lie at the intersection of psychological behavior,
+    education, and technology, specifically exploring how specific
+    characteristics of digital learning tools shape university students'
+    enjoyment of learning. This passion for education extends to her work as
+    Learning and Development Director at 180 Degrees Consulting, where she
+    gives back to her community by training new consultants in key skills to
+    help them support nonprofits and NGOs on their projects.
+  keywords: ["Academic Enjoyment", "Gamification", "Quizlet", "Higher Education", "Mixed-Methods"]
+  abstract:
+    - >-
+      In Hong Kong, academic pressure drives student mental distress, making
+      stress reduction a vital response. Consequently, gamified digital tools
+      like Quizlet have been developed, applying game-like elements to
+      encourage engagement and thereby reduce academic stress. However, while
+      gamification research focuses on achievement and learning outcomes,
+      academic enjoyment itself, defined as an activating and positive
+      learning emotion, remains less understood. Accordingly, the main
+      objective of this study was to examine the relationship between
+      undergraduates' perceptions of specific gamified elements in Quizlet and
+      their enjoyment of academic learning.
+    - >-
+      This mixed-methods study administered an online questionnaire to 37
+      undergraduates at the Hong Kong University of Science and Technology
+      (HKUST). The questionnaire measured perceptions of five gamified
+      aspects, general academic enjoyment, feature-specific effects on
+      enjoyment, and included an open-ended item. Results revealed a
+      significant moderate positive correlation between perceptions of
+      gamified elements and academic enjoyment (r = .39, p = .016). Most
+      notably, feature-specific ratings varied considerably: progress
+      indicators were rated most positively, whereas timed activities and
+      streaks were rated lowest. Double-coded open-ended responses further
+      explained this divide, demonstrating that competitive and timed elements
+      were motivating for some but stressful for others.
+    - >-
+      These findings challenge the general consensus that gamification is a
+      uniform design strategy, advancing a feature-level perspective on
+      academic enjoyment. This offers educators actionable guidance to
+      prioritize progress-tracking elements while cautioning against
+      competitive or timed features that may increase academic pressure.
+      Future research should assess these effects immediately after use to
+      provide a clearer, real-time understanding of their impact.
+
+- id: li-hongrui
+  name: Hongrui Li
+  programme: Year 4 · Computer Science
+  title: "StateBridge: Learned State-Transition Shortcuts for Faster Document Reuse in Mamba-Based AI Learning Assistants"
+  bio: >-
+    Hongrui Li is a fourth-year undergraduate student in Computer Science at
+    the Hong Kong University of Science and Technology. His research lies at
+    the intersection of large language models and efficient AI systems,
+    specifically exploring how state-space models such as Mamba can reuse
+    frequently read documents across different user requests. His current
+    project, StateBridge, speeds up this process by replacing long documents
+    with short learned inputs. He hopes this research can make AI-powered
+    learning tools faster and more affordable for universities in Hong Kong.
+  keywords: ["state-space models", "context reuse", "efficient inference", "AI learning assistants"]
+  abstract:
+    - >-
+      AI learning assistants that answer students' questions often use
+      retrieval-augmented generation, inserting the same course documents into
+      many prompts after different student-specific prefixes. Such assistants
+      could be served efficiently by state-space models (SSMs) such as Mamba,
+      which generate each token in constant time. However, their prefill cost
+      still grows linearly with prompt length. Unlike Transformer key–value
+      caches, an SSM's recurrent state is updated in place, so a document's
+      resulting state is prefix-specific and cannot be reused. This study
+      investigates to what extent a document's state transition, rather than
+      its state, can be learned and reused across prefixes.
+    - >-
+      In the proposed StateBridge method, a shortcut of 32–128 input vectors
+      was trained for each document to replace it during prefill. Each
+      shortcut was optimized to approximate the document's effect on a frozen
+      Mamba model's recurrent state across varied prefixes. Experiments were
+      conducted with Mamba-2 2.7B on held-out requests from four
+      question-answering benchmarks. Shortcuts retained 88.69%–101.07% of
+      full-document F1 and reduced the time to first token by 1.62–2.71× on
+      edge and server GPUs.
+    - >-
+      Whereas existing SSM methods only store or combine precomputed states,
+      StateBridge learns how a document transforms any incoming state. Since
+      each shortcut is trained once and reused, StateBridge could help
+      universities offer Gen Z students faster and cheaper AI learning
+      assistants on ordinary campus hardware.
+
+- id: li-rui-heng
+  name: Rui Heng Li
+  programme: Year 2 · BBA in Economics
+  title: "Beyond Features: What Factors drive Productivity Software Adoption for Students?"
+  bio: >-
+    Rui Heng Li is a second-year undergraduate student pursuing a BBA in
+    Economics at the Hong Kong University of Science and Technology. His
+    research focuses on factors influencing students' adoption of productivity
+    software, examining how perceived usefulness, perceived ease of use,
+    habits, familiarity, and social influence affect software usage decisions.
+    Drawing on the Technology Acceptance Model (TAM), his work explores why
+    students may remain committed to familiar productivity tools despite the
+    availability of alternatives with similar or enhanced features.
+  keywords: ["productivity software", "software adoption", "Technology Acceptance Model"]
+  abstract:
+    - >-
+      As higher education becomes increasingly digitalised, increasingly more
+      undergraduate students are being expected to navigate a growing
+      ecosystem of productivity software, from notetaking and project
+      management platforms to collaborative workspace applications. Despite
+      widely being considered as digital natives, scarce research has been
+      conducted regarding how Gen Z students decide which digital tools to
+      adopt and integrate into their academic lives. Understanding these
+      decisions may help educators and institutions seeking to foster digital
+      learning environments.
+    - >-
+      Guided by the Technology Acceptance Model (TAM), data were collected
+      through a quantitative survey investigating perceptions of usefulness,
+      ease of use, familiarity, and other adoption-related factors.
+      Undergraduate students were asked to evaluate various digital tools, as
+      well as what considerations shape their adoption decisions.
+    - >-
+      Ease of Use of software was ranked the highest factor by students when
+      deciding whether to adopt a digital tool. Furthermore, most students
+      demonstrated a willingness to engage with multiple different
+      applications rather than exclusively rely on one single digital
+      ecosystem. These patterns indicate that technology adoption is shaped
+      not only by functionality but also by the flexibility, accessibility,
+      and overall user experience offered by digital tools.
+    - >-
+      This presentation discusses the implications of these findings for
+      educators, universities, and software developers. By providing insight
+      into how undergraduate students select and engage with productivity
+      software, the findings contribute preliminary evidence to ongoing
+      discussions surrounding digital learning and technology integration in
+      higher education.
+
+- id: li-sui-shing
+  name: Sui Shing Li
+  programme: Final year · Mathematics
+  title: "A Dual-Guarantee Approach to HKDSE Grading: Probing Human-in-the-Loop Frameworks as a Strategic Transition Toward Automation"
+  bio: >-
+    LI Sui Shing is a final-year Mathematics undergraduate at The Hong Kong
+    University of Science and Technology. His research interests include
+    algebraic commutativity and the application of artificial intelligence to
+    DSE teaching and assessment. Currently, he is evaluating the feasibility
+    of AI-assisted grading in the HKDSE Economics Examination, comparing three
+    large language models against human consensus on handwritten,
+    graph-dependent scripts and surveying candidates' perceived fairness and
+    trust.
+  keywords: ["AI-assisted grading", "HKDSE Economics", "evaluation equity", "score compression", "human-in-the-loop"]
+  abstract:
+    - >-
+      High-stakes public examinations in Hong Kong face severe operational
+      pressures from heavy marking volumes and human inter-rater variability.
+      For Gen Z candidates—the first cohort to sit public examinations
+      alongside generative AI, and the group most directly exposed to
+      automated grading decisions—the prospect of machine scoring raises
+      unresolved questions of accuracy and fairness. This pilot study
+      evaluates the proposed implementation of AI-assisted grading in the
+      HKDSE Economics Examination by triangulating multi-model technical
+      precision with candidates' fairness expectations. We benchmarked three
+      LLMs (Gemini 2.5 Flash, GPT-5-mini, GPT-4o) across 180 handwritten
+      sub-question points and surveyed 29 candidates regarding future
+      implementation modes.
+    - >-
+      The technical analysis revealed critical multi-modal OCR bottlenecks,
+      with GPT models producing extreme negative outliers (Δ = -2) on
+      handwritten Traditional Chinese scripts due to character recognition
+      failures. Furthermore, semantic auditing deficits caused bidirectional
+      score compression, where models over-credited responses containing
+      structural premise errors while under-scoring valid, creative arguments.
+      Correspondingly, survey data showed that while students remain skeptical
+      of fully automated grading (M=4.10, SD=1.63), they express greater
+      acceptance toward hybrid human-AI grading, which yielded the highest
+      fairness rating (M=4.90, SD=1.45).
+    - >-
+      These findings indicate that immediate institutional adoption of full
+      automation threatens socio-educational equity. Examination authorities
+      should therefore deploy human-in-the-loop (HITL) frameworks as a
+      strategic transition, providing a dual guarantee of administrative
+      efficiency and grading accuracy. For Gen Z candidates, this phased
+      approach safeguards perceived fairness and trust while establishing an
+      empirical baseline for evidence-informed, gradual integration as AI
+      capabilities mature.
+
+- id: li-yau
+  name: Yau Li
+  programme: Year 2 · Biotechnology and Business, minor in Psychology and Behavioural Science
+  title: "Bridging the Trust Gap of AI-assisted Grading in High-Stakes Assessment: Evaluation of LLM scoring in HKDSE Economics and Student’s Trust"
+  bio: >-
+    Yau Li is a second-year undergraduate student at HKUST, majoring in
+    Biotechnology and Business, and a minor in Psychology and Behavioural
+    Science. Her academic interest centers on leveraging artificial
+    intelligence to enhance accessibility in STEM education and foster
+    psychological support for students. She is a high-school instructor for
+    international competition projects and IAL exams, with internship
+    experiences as an R&D curriculum developer utilising AI agent models.
+  keywords: ["Artificial intelligence", "Assessment", "Perceived fairness", "Expectation-Confirmation Model", "Multimodal OCR"]
+  abstract:
+    - >-
+      Essay-focused subjects in Hong Kong Diploma of Secondary Education
+      Examination receive massive volumes of appeal reviews annually, possibly
+      driven by subjective inter-rater variability. Facing marker shortages,
+      the Hong Kong Examinations and Assessment Authority recently announced
+      AI initiatives on automated essay scoring. However, AI grading adoption
+      in high-stakes assessment remains contested by uncertain technical
+      reliability of Large Language Models (LLMs) and unmapped student trust
+      dynamics.
+    - >-
+      To assess the feasibility of AI-assisted grading in Economics, a
+      two-pronged pilot study was conducted. First, perceptual questionnaire
+      (N=29) utilising adapted psychological scales analysed student attitudes
+      toward AI via Pearson’s correlation. Parallelly, a multi-rater benchmark
+      evaluated the grading accuracy of LLMs (Gemini 2.5 Flash, GPT-5-mini and
+      GPT-4o) across 60 handwritten scripts, against baseline curated by an
+      experienced examinee.
+    - >-
+      Findings revealed high situational distrust among students regarding
+      automated grading output (M=4.35 out of 7, SD=1.25), alongside moderate
+      correlation between perceived AI performance and continuance intention
+      of AI grading (r=0.6241, p<0.01). Lightweight LLMs outperformed legacy
+      flagships by reducing mean absolute error from 0.283 to 0.167.
+      Furthermore, language medium influenced accuracy, which Gemini-2.5 Flash
+      and GPT-5-mini excelled in Chinese (90%) and English (86.7%)
+      respectively. Multimodal optical character recognition bottlenecks and
+      keyword-matching biases were suggested to induce score compression (Amin
+      et al., 2026), driving prevailing distrust in students. Consequently,
+      fully automated AI grading remains infeasible. Examination authorities
+      should further explore human-in-the-loop frameworks to bridge technical
+      constraints with candidate expectations, thereby supporting AI-grading
+      integration in large-scale examinations.
+  references:
+    - >-
+      Amin, M. N., Khan, Md. A., & Ahammad, I. (2026). AI powered handwritten
+      answer script evaluation framework for automated assessment of text and
+      figure based responses. Discover Artificial Intelligence, 6(1).
+      https://doi.org/10.1007/s44163-026-02181-4
+    - >-
+      Xi, M. (2026). Innovating assessment at scale: Digital transformation
+      and AI exploration in large-scale examinations [PowerPoint slides]. Hong
+      Kong Examinations and Assessment Authority.
+      https://www.hkeaa.edu.hk/DocLibrary/Event/archive/2026/202606_LTExpo_DAI_Website.pdf
+
+- id: lin-anderson
+  name: Anderson Lin
+  programme: Year 4 · Biochemistry and Cell Biology
+  title: "Beyond Novelty: A Short VR Dissection Lesson for Gen Z Anatomy Learners"
+  bio: >-
+    Anderson Lin is a fourth-year undergraduate student at the Hong Kong
+    University of Science and Technology (HKUST), majoring in Biochemistry and
+    Cell Biology with a minor in Psychological and Behavioural Science. He
+    currently works in Prof. Guojun Bu’s lab at the State Key Laboratory of
+    Nervous System Disorders (SKLNSD), where his research focuses on
+    investigating APOE2 and other protective APOE variants as potential
+    therapeutic strategies for treating Alzheimer’s disease. He also serves as
+    President of the Preventive Medicine Outreach Society under the Division
+    of Life Science and the HKUST School of Medicine, where he works on
+    medical outreach and research in ophthalmology and cardiology.
+  keywords: ["Virtual Reality", "Gamification", "Science", "Anatomy education"]
+  abstract:
+    - >-
+      As higher education embraces digital transformation, immersive
+      technologies like Virtual Reality (VR) are deployed to reshape student
+      learning experiences. However, evidence regarding VR’s pedagogical
+      efficacy compared to conventional formats remains mixed, because studies
+      often differ in learner background and specific task demands. This study
+      examined whether a short, matched-content VR lesson improved anatomical
+      learning achievement; how undergraduates perceived the VR experience;
+      and whether perceived-learning ratings correlated with quiz performance.
+      47 Hong Kong university students were randomized within prior-knowledge
+      categories to a 15-minute VR rat-anatomy simulation (n = 24) or
+      text-and-image materials covering the same content (n = 23). Both groups
+      then completed the same 50-point quiz assessing recognition,
+      terminology, structure-function explanation, and diagram reconstruction;
+      VR participants also rated their experience. Welch’s t tests, regression
+      adjusted for prior-knowledge category, and Spearman correlations were
+      used.
+    - >-
+      Results indicate no significant overall difference in total quiz scores
+      between VR and control groups (38.58 vs 37.22; difference = 1.37, p =
+      .650). However, prior knowledge was strongly associated with achievement
+      (p < .001). Diagram reconstruction showed a positive adjusted difference
+      of 1.96 points (95% CI [0.38, 3.53], raw p = .016, Holm p = .065). VR
+      ratings were favorable for presence and engagement, with lower ratings
+      for controller intuitiveness and visual clarity. No perceived-learning
+      rating correlated significantly with quiz performance. A short VR lesson
+      was well received but not superior overall; it underscores the
+      significance of aligning digital tools with learner expertise and
+      integrating guided consolidation strategies in modern higher education
+      science curricula.
+
+- id: lin-anfan
+  name: Anfan Lin
+  programme: Final year · Mathematics, concentration in Computer Science
+  title: "Navigating Cognitive Dependency on Generative AI: A Qualitative Study of STEM Undergraduates in Academic Problem-Solving"
+  bio: >-
+    Norman LIN Anfan is a final-year undergraduate student majoring in
+    Mathematics with a concentration in Computer Science at The Hong Kong
+    University of Science and Technology (HKUST). His academic background
+    includes algorithmic systems and software development in C++ and Python.
+    His current research investigates cognitive dependency on generative AI
+    among HKUST STEM undergraduates during problem-solving, exploring how
+    automated workflows and cognitive offloading influence self-regulated
+    learning and conceptual mastery.
+  keywords: ["Generative AI", "Cognitive dependency", "Self-regulated learning", "STEM education", "Qualitative study"]
+  abstract:
+    - >-
+      In higher education, weekly problem sets serve as a core pedagogical
+      tool for developing procedural mastery in STEM disciplines. However,
+      widespread adoption of generative artificial intelligence (GenAI) among
+      Generation Z undergraduates has altered these problem-solving routines.
+      By supplying direct syntax and algebraic derivations, conversational
+      tools allow learners to bypass initial cognitive friction, interrupting
+      Zimmerman’s self-regulated learning cycle across task planning,
+      execution monitoring, and reflection. To explore how students experience
+      this shift, this qualitative study investigated cognitive dependency on
+      GenAI among undergraduate engineering students at The Hong Kong
+      University of Science and Technology (HKUST). Semi-structured interviews
+      (N = 5) were conducted and analyzed using reflexive thematic analysis.
+      Findings reveal a clear metacognitive divide. Dependent learners
+      routinely outsource error diagnostics and setup logic to chat
+      interfaces, maintaining high assignment grades but facing conceptual
+      blockages during closed-book, invigilated examinations. In contrast,
+      self-regulated learners treat GenAI strictly as a conceptual sounding
+      board while verifying outputs through unassisted whiteboard
+      re-derivations. These accounts demonstrate that cognitive dependency is
+      characterized by surrendering evaluative agency rather than tool-use
+      frequency alone. To support durable learning in the digital age,
+      university STEM courses should update assessment structures, moving away
+      from automated syntax grading toward process-oriented derivation checks
+      and interactive defenses.
+
+- id: liu-jessica
+  name: Jessica Liu
+  programme: Year 2 · Sustainable and Green Finance
+  title: "From AI Confidence to Career Readiness: Gen Z Perspectives on AI Self-Efficacy and Employability"
+  bio: >-
+    Jessica Liu is a second-year Sustainable and Green Finance student at the
+    Hong Kong University of Science and Technology. Drawing on internship
+    experience in private banking, asset management, and investment research,
+    she is interested in the intersection of technology, financial markets,
+    and career readiness. Her current research investigates how different
+    dimensions of AI self-efficacy relate to perceived employability among
+    Hong Kong Gen Z business undergraduates. She aspires to pursue a career in
+    sales and trading or global capital markets.
+  keywords: ["AI self-efficacy", "perceived employability", "Gen Z", "digital education", "career readiness"]
+  abstract:
+    - >-
+      As generative artificial intelligence (AI) reshapes higher education and
+      graduate employment, universities need to understand how students’
+      confidence in using AI relates to career readiness. This study examined
+      how three dimensions of AI self-efficacy relate to perceived workplace
+      readiness and labour-market competitiveness among Gen Z business
+      undergraduates in Hong Kong. An exploratory mixed-methods design
+      combined 35 valid questionnaire responses with six semi-structured
+      interviews. Survey data were analysed using Spearman’s rank-order
+      correlations with Holm-adjusted p values, while interview data were
+      thematically analysed.
+    - >-
+      Composite AI self-efficacy was positively associated with internal
+      employability (ρ = .60, p = .004) and external employability (ρ = .53, p
+      = .011). Task-Specific Execution showed the strongest positive
+      associations with both internal and external employability. Participants
+      linked AI proficiency to task-execution readiness, career mobility, and
+      market competitiveness. Although Critical Collaboration-Management
+      showed no statistically significant association with either
+      employability domain, interview participants emphasised systematic
+      verification and responsible human oversight as safeguards against
+      “empty confidence.”
+    - >-
+      By distinguishing three dimensions of AI self-efficacy and two domains
+      of employability, this study offers a more nuanced account of students’
+      perceived career readiness amid ongoing digital transformation. The
+      findings suggest that university curricula could move beyond training
+      focused primarily on procedural prompting by integrating authentic,
+      task-based AI practice with structured output auditing and error
+      evaluation to support the development of the evaluative judgement needed
+      for responsible engagement in AI-transformed workplaces.
+
+- id: liu-ruoyu
+  name: Ruoyu Liu
+  title: "Engagement and Achievement in Virtual Reality Rat Anatomy Learning"
+  bio: >-
+    Liu Ruoyu is an undergraduate student at the Hong Kong University of
+    Science and Technology (HKUST). Liu Ruoyu’s research interests center on
+    immersive learning technologies, virtual reality in anatomy education, and
+    the relationship between learner experience and measurable achievement.
+    Through a randomized, content- and time-matched comparison of VR and
+    text-and-image instruction among Hong Kong undergraduates, Liu Ruoyu
+    examines whether engaging immersive experiences translate into stronger
+    immediate learning outcomes across different levels of prior knowledge,
+    and cautions against equating engagement with educational advantage when
+    integrating immersive technologies into Gen Z education.
+  keywords: ["virtual reality", "rat anatomy", "prior knowledge", "learner experience", "higher education"]
+  abstract:
+    - >-
+      Virtual reality (VR) offers interactive anatomy instruction, but
+      engaging experiences do not necessarily translate into stronger
+      immediate achievement. This study examined rat anatomy learning among
+      Hong Kong undergraduates with different levels of prior knowledge and
+      whether perceived learning reflected quiz performance.
+    - >-
+      Forty-seven participants were randomized within three prior-knowledge
+      categories to VR (n = 24) or text-and-image instruction (n = 23). Both
+      groups studied equivalent content for 15 minutes before completing the
+      same 50-point quiz, marked blind to condition. The quiz assessed
+      recognition, terminology, structure–function explanations, and labelled
+      diagram reconstruction. VR participants also completed an experience
+      questionnaire. Analyses compared achievement, adjusted for prior
+      knowledge, and examined associations between perceived learning and
+      performance.
+    - >-
+      Overall scores did not differ significantly between groups (38.58 versus
+      37.22; p = .650). Prior knowledge was strongly associated with
+      achievement (p < .001). Diagram reconstruction showed a positive
+      adjusted difference favouring VR (1.96 points on a 20-point scale), but
+      this exploratory result did not reach significance after
+      multiple-comparison correction (Holm p = .065). Participants rated
+      presence highly (4.17/5), while associations between perceived learning
+      and performance remained statistically inconclusive. This content- and
+      time-matched comparison distinguishes learner experience from
+      task-specific achievement while accounting for prior knowledge. For
+      universities integrating immersive technologies into Gen Z education,
+      the findings caution against equating engagement with educational
+      advantage and identify diagram reconstruction as a target for further
+      investigation. The small sample, absence of an objective pretest, and
+      immediate assessment limit conclusions about learning gains, sustained
+      retention, and practical dissection skills.
+
+- id: ni-jianwei
+  name: Jianwei Ni
+  programme: Year 2 · Physics
+  title: "Alignment Between Large Language Model Package Generation and Recommendation: Implications for Gen Z Education"
+  bio: >-
+    Ni Jianwei is a second-year undergraduate of Physics at the Hong Kong
+    University of Science and Technology. His research explores whether
+    hallucinated package names that repeatedly emerge during generation can
+    serve as a probe of an LLM’s internal “preference” for package names. When
+    choosing between two hallucinated candidates for a functional description,
+    the model selected more frequently hallucinated names for some
+    descriptions but not others. This suggests that package choices may be
+    shaped by internal priors rather than real package quality.
+  keywords: ["Large Language Models", "Package Recommendation", "Package Hallucination", "AI Literacy"]
+  abstract:
+    - >-
+      As Gen Z students increasingly rely on AI coding assistants in digital
+      learning environments, understanding how large language models (LLMs)
+      generate and recommend software packages is crucial for shaping
+      effective educational practices. This study examines whether the package
+      names that an LLM repeatedly generates, or generates with similar
+      spellings, are also those it favors when making recommendations for the
+      same functional requirement. Using Qwen2.5-Coder-7B-Instruct, I conduct
+      experiments on ten anonymized descriptions of software functionality.
+      For each description, I construct a candidate name set from package
+      recommendations and screen the names according to package existence and
+      release dates. I then generate additional names and assign each
+      candidate a support score based on spelling similarity. Separately, I
+      measure recommendation preference through repeated pairwise comparisons,
+      presenting each pair in both orders and calculating each candidate’s
+      average win rate. Spearman correlation measures agreement between the
+      rankings, while linear regression examines the relationship between the
+      two scores. Across the ten descriptions, Spearman correlations range
+      from −0.264 to 0.794 (mean = 0.383), revealing substantial variation.
+      Linear regression similarly shows inconsistent fits across groups. These
+      findings indicate partial alignment between name generation and
+      recommendation choices, but do not establish a reliable predictive
+      relationship. For educators, this hints that LLM’s preferences may be
+      guided by factors other than quality should be included in AI literacy
+      education. Future work will refine the similarity measure and evaluate
+      additional models to explore the relationship between package
+      hallucination tendencies and name preferences.
+
+- id: paugh-hoi-yiu
+  name: Hoi Yiu Paugh
+  programme: Biotechnology
+  title: "Beyond Streaks: Gen Z Perspectives on Duolingo’s Gamified Language Learning"
+  bio: >-
+    Paugh Hoi Yiu is an undergraduate student majoring in Biotechnology in the
+    School of Science at the Hong Kong University of Science and Technology
+    (HKUST). Their research interests include educational technology, language
+    learning, and the influence of gamification on student motivation and
+    behaviour. Their current research examines how Hong Kong university
+    students perceive Duolingo's streak-and-reward mechanism and its role in
+    fostering language-learning motivation. This interest developed from
+    observing how digital learning platforms shape learners' engagement and
+    study habits both inside and outside the classroom.
+  keywords: ["Duolingo", "gamification", "language-learning motivation"]
+  abstract:
+    - >-
+      Mobile-assisted language learning (MALL) increasingly use gamification
+      to encourage participation, with Duolingo’s streaks, reward and
+      competitive ranking systems among the most visible examples. While
+      previous research has generally associated gamification with higher
+      learner motivation, less is known about how learners themselves
+      interpret these features and how they connect them to meaningful
+      learning. This study investigates how Hong Kong university students
+      perceive the role of Duolingo’s streak-and-rewards mechanism in
+      fostering language-learning motivation.
+    - >-
+      A mixed-methods approach was employed, combining a questionnaire
+      completed by 21 university students with prior Duolingo experience and
+      four semi-structured interviews. Questionnaire data were analysed using
+      descriptive statistics and reliability testing, while interview data
+      were analysed through thematic analysis. Participants generally agreed
+      that Duolingo supported their motivation (M = 3.60, SD = 0.92). However,
+      perceptions of individual streak and reward features were only neutral
+      to moderately positive were mixed. Qualitative findings revealed three
+      broad categories: Motivation and Achievement, Pressure and Rejection,
+      and Limited Language Learning Despite Increased Motivation.
+    - >-
+      The findings suggest that Duolingo’s streak-and-reward mechanism may be
+      effective in sustaining engagement and encouraging continued
+      participation, yet many learners distinguished between motivation to
+      keep using the platform and confidence in its education value. By
+      highlighting this difference in views, The study provides a
+      learner-centred perspective on how Gen Z students navigate gamified
+      educational technologies. The findings have implications for educators
+      seeking to balance engagement-driven design with meaningful learning
+      outcomes.
+
+- id: siu-chi-yan
+  name: Chi Yan Siu
+  programme: Final year · Physics
+  title: "Beyond the First Prompt: Prompt Engineering and Self-Regulated Learning in Hong Kong Higher Education"
+  bio: >-
+    Chi Yan Siu is a final-year undergraduate student in Physics at the Hong
+    Kong University of Science and Technology. Her research interest lies in
+    educational technology and self-regulated learning, with a focus on the
+    relationship between students’ prompt engineering ability and
+    self-regulated learning, and examines how students engage with generative
+    AI tools critically in academic settings.
+  keywords: ["Generative AI", "prompt engineering", "self-regulated learning", "higher education"]
+  abstract:
+    - >-
+      Generative artificial intelligence (GenAI) is reshaping how students
+      approach academic work. Effective participation in this digital learning
+      environment requires more than access to AI tools. Students must
+      formulate purposeful prompts and retain responsibility for academic
+      judgement. However, research has rarely examined the relationship
+      between students’ prompt engineering ability and self-regulated learning
+      (SRL). This study therefore investigated that relationship, particularly
+      in Hong Kong higher education.
+    - >-
+      The study used a mixed-methods survey design with 43 higher education
+      students recruited through convenience sampling. Data were collected
+      through demographic questions, a 12-item prompt engineering scale, a
+      9-item SRL scale and an open-ended task requiring participants to
+      construct an academic prompt. The analysis used descriptive statistics,
+      Spearman’s rank correlation and the Mann-Whitney U test.
+    - >-
+      Participants reported relatively high prompt engineering scores (M =
+      43.21, SD = 9.96) and SRL scores (M = 34.74, SD = 5.91). Prompting
+      ability was positively associated with SRL, ρ = .579, p < .001. However,
+      formal training was not associated with higher prompt engineering
+      scores, U = 207.50, p = .831. Although 67.4% of participants used GenAI
+      frequently, 62.8% had received no formal training.
+    - >-
+      The findings position prompt engineering as part of students’
+      self-regulated engagement with digital learning. Universities should
+      integrate critical prompting and reflective AI use into disciplinary
+      teaching. Future research should use larger samples and direct
+      assessments of student-generated prompts.
+
+- id: xie-qiaorui
+  name: Qiaorui Xie
+  programme: Year 2 · Mathematics (Applied Mathematics), Extended Major in AI
+  title: "Mother Tongue or English? Gen Z Undergraduates' Language Choices in Generative AI Use Across Five Coursework Tasks"
+  bio: >-
+    XIE Qiaorui (Jeremy) is a second-year undergraduate student majoring in
+    Mathematics (Applied Mathematics track) with an Extended Major in
+    Artificial Intelligence at The Hong Kong University of Science and
+    Technology (HKUST). His research interests lie in language and educational
+    technology. His current research examines which languages HKUST
+    undergraduates use to instruct generative AI tools, and which languages
+    they ask the tools to answer in, across five common coursework tasks, and
+    what that shows about studying in English when English is not the language
+    students think in.
+  keywords: ["generative AI", "language choice", "English-medium instruction", "Gen Z students", "higher education"]
+  abstract:
+    - >-
+      Hong Kong's schools teach in Chinese or English, its universities in
+      English. Generative AI adds a language decision no syllabus makes:
+      students may instruct a tool in English, in their mother tongue, or in
+      both, and ask for the answer in either. Surveys of Hong Kong students'
+      AI use record perceptions, not the interaction's language (Chan & Hu,
+      2023), and machine-translation research concerns moving finished text,
+      not the language of a request (Zhou et al., 2022). This study asks which
+      languages undergraduates instruct AI tools in, and which they request in
+      return, across five coursework tasks.
+    - >-
+      A one-week anonymous survey asked, for five task types, which language
+      respondents would instruct a tool in and which they would ask it to
+      answer in, with discipline, first language, self-rated ability, prior
+      experience and perceived quality. Three associations were pre-specified;
+      three gates fixed the sample.
+    - >-
+      Thirty-four respondents reached the language block and thirteen were
+      complete cases. English led the instruction side in every task, from
+      40.0% when translating to 62.5% when writing; mother-tongue-only
+      instructions were chosen by at most two respondents; both-or-mixed led
+      the response side for translating (65.0%) and revising (52.2%).
+      Respondents rated mother-tongue ability above English yet seldom worked
+      in it, naming ease of understanding and typing above speed. Below the
+      pre-registered threshold the planned tests were not run: these results
+      describe, not estimate.
+    - >-
+      These results describe a bilingual layer of Gen Z study that course
+      design does not register and no survey has measured.
+  references:
+    - >-
+      Chan, C. K. Y., & Hu, W. (2023). Students' voices on generative AI:
+      Perceptions, benefits, and challenges in higher education. International
+      Journal of Educational Technology in Higher Education, 20(1), Article
+      43. https://doi.org/10.1186/s41239-023-00411-8
+    - >-
+      Zhou, S., Zhao, S., & Groves, M. (2022). Towards a digital bilingualism?
+      Students' use of machine translation in international higher education.
+      Journal of English for Academic Purposes, 60, Article 101193.
+      https://doi.org/10.1016/j.jeap.2022.101193
+
+- id: yang-sangbin
+  name: Sangbin Yang
+  programme: Year 4 · Physics, Extended Major in AI
+  title: "Cognitive Dependency on Generative AI in Gen-Z STEM students’ Problem-Solving: Undergraduate Perspectives"
+  bio: >-
+    YANG Sangbin is a 4th year undergraduate student majoring in Physics with
+    an Extended Major in Artificial Intelligence at the Hong Kong University
+    of Science and Technology. His research examines how generative AI
+    influences cognitive dependency and self-regulated learning among STEM
+    university students, and explores how students balance the convenience of
+    AI-assisted problem solving in digital learning environments.
+  keywords: ["Generative AI", "Cognitive dependency", "Self-Regulated Learning", "STEM Education", "Problem-Solving"]
+  abstract:
+    - >-
+      Generative Artificial Intelligence is transforming how Generation Z
+      students approach STEM learning by providing immediate explanations,
+      code, and solutions. However, this convenience raises concerns about
+      whether AI assistance supports independent learning, or it actually
+      ruins chances of learning. This study explores how STEM undergraduates
+      experience cognitive dependency during problem-solving, focusing on when
+      they seek AI assistance, and how they evaluate AI-generated responses.
+    - >-
+      Semi-structured interviews with five STEM undergraduates were analyzed
+      using thematic analysis. Participants frequently described GenAI were
+      used when they encounter complex problems, debug the code, or want
+      confirmation about their answers. Some of the participants reported
+      relying on AI-generated responses without process of self-verifying, and
+      this led to reduced confidence during independent problem solving. In
+      contrast, there were participants whom maintained greater control in AI
+      usage in the way to get help from GenAI after solving the problem. These
+      contrasting experiences suggest that cognitive dependency is associated
+      not simply on the frequency of AI use, but with the extent to which
+      students usage methods.
+    - >-
+      By connecting these findings to self-refulated learning, this study
+      highlights the importance of maintaining independent reasoning while
+      using GenAI. It offers insights into how students must reflect on usage
+      of GenAI for supporting problem-solving abilities in digital STEM
+      education.
+
+- id: zhang-mingxuan
+  name: Mingxuan Zhang
+  title: "AI Made Me Lazy: How Gen Z University Students in Hong Kong Perceive and Adapt to AI-Assisted Learning"
+  bio: >-
+    Zhang Mingxuan is an undergraduate student at the Hong Kong University of
+    Science and Technology (HKUST). Zhang Mingxuan’s research interests center
+    on generative artificial intelligence in education, student academic
+    agency, and the emotional dimensions of AI-assisted learning. Through
+    qualitative case study research with Hong Kong undergraduate students,
+    Zhang Mingxuan examines how Gen Z learners navigate AI’s growing presence
+    in their academic lives and argues that digital literacy initiatives must
+    move beyond technical tool training to address students’ critical,
+    pedagogical, and emotional relationships with AI.
+  keywords: ["Generative AI", "digital literacy", "student agency", "higher education", "Hong Kong"]
+  abstract:
+    - >-
+      While much research has examined generative artificial intelligence
+      (GenAI) in enhancing learning outcomes, less attention is paid to how
+      Gen Z students themselves negotiate AI's growing presence in their
+      academic lives. This qualitative case study addresses this gap by
+      investigating how Hong Kong undergraduate students perceive the benefits
+      and risks of AI-assisted learning, and how these perceptions shape their
+      study habits and academic agency.
+    - >-
+      We conducted semi-structured interviews with 24 undergraduate students
+      across disciplines at a Hong Kong university. Thematic analysis revealed
+      a paradox: while participants widely used GenAI for drafting and
+      problem-solving, many reported heightened anxiety over cognitive
+      passivity, declining confidence in critical thinking, and uncertainty
+      regarding legitimate learning boundaries. To navigate this, students
+      developed informal "rules of thumb" for responsible AI use, yet felt
+      these were unacknowledged in institutional guidance. Crucially, students
+      from socioeconomically or academically disadvantaged backgrounds
+      reported greater AI dependence paired with stronger fears of academic
+      misconduct penalties.
+    - >-
+      Centring Gen Z voices, this study directly aligns with the conference
+      theme by demonstrating that digital technology shapes not only study
+      routines but also students' academic identity and emotional well-being.
+      It contributes to educational technology research by arguing that
+      digital literacy initiatives must move beyond technical tool training to
+      address students' critical, pedagogical, and emotional relationships
+      with AI. Ultimately, it offers practical implications for designing
+      learning environments that support, rather than undermine, authentic
+      student agency.
+  references:
+    - >-
+      Chan, C. K. Y., & Hu, W. (2023). Students' voices on generative AI:
+      Perceptions, benefits, and challenges in higher education. International
+      Journal of Educational Technology in Higher Education, 20(1), 43.
+    - >-
+      Zhai, X., et al. (2023). A review of Artificial Intelligence (AI) in
+      education from 2010 to 2020. Complexity, 2021, 8812542.

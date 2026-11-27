@@ -1,0 +1,35 @@
+---
+// The ETMC 2026 logo (src/assets/logo/). The night theme swaps in a copy
+// with white lettering, since the Yale Blue letters disappear on dark navy.
+import { Image } from 'astro:assets';
+import logoDay from '../assets/logo/etmc-logo.png';
+import logoNight from '../assets/logo/etmc-logo-night.png';
+
+interface Props {
+	/** Height in pixels. */
+	size?: number;
+	alt?: string;
+	class?: string;
+}
+
+const { size = 40, alt = '', class: className } = Astro.props;
+const width = Math.round((size * logoDay.width) / logoDay.height);
+---
+
+<span class:list={['logo', className]} style={`width: ${width}px; height: ${size}px`}>
+	<Image class="only-day" src={logoDay} alt={alt} width={width} height={size} densities={[1, 2]} loading="eager" />
+	<Image class="only-night" src={logoNight} alt={alt} width={width} height={size} densities={[1, 2]} loading="eager" />
+</span>
+
+<style>
+	.logo {
+		display: inline-block;
+		flex-shrink: 0;
+	}
+
+	.logo :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+</style>

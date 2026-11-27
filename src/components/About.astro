@@ -1,0 +1,36 @@
+---
+import { getSite } from '../utils/consts';
+import { formatConferenceDays } from '../utils/dates';
+import { withBase } from '../utils/slugify';
+
+const site = await getSite();
+---
+
+<section class="grid gap-10 border-y border-border py-12 md:grid-cols-[minmax(0,1.3fr)_minmax(16rem,0.7fr)] md:items-end">
+	<div class="space-y-4">
+		<p class="eyebrow">About the conference</p>
+		<h2 class="section-title">A focused academic gathering on education and technology.</h2>
+		<p class="lead">
+			{site.title} is a focused academic gathering organised by students of the LANG 2071 course at HKUST,
+			bringing together a group of students to discuss current developments in education and technology
+			innovation, and how digital tools influence the learning habits, expectations and academic experiences
+			of Gen Z.
+		</p>
+	</div>
+	<div class="space-y-5 border-border md:border-l md:pl-8">
+		<div>
+			<p class="text-xs font-semibold uppercase tracking-[0.18em] text-muted">When</p>
+			<p class="mt-2 mb-0 font-display text-lg font-semibold leading-snug text-ink">{formatConferenceDays(site.eventDates)}</p>
+			<p class="mt-1 mb-0 text-muted">{site.startTime}–{site.endTime} Hong Kong time</p>
+		</div>
+		<div>
+			<p class="text-xs font-semibold uppercase tracking-[0.18em] text-muted">Where</p>
+			<p class="mt-2 mb-0 font-display text-lg font-semibold leading-snug text-ink">{site.venue.shortName}, {site.city}</p>
+			<p class="mt-1 mb-0 text-muted">{site.venue.room ?? <span class="tbc">Room TBC</span>}{site.venue.roomDetail && `, ${site.venue.roomDetail}`}</p>
+		</div>
+		<div class="flex flex-wrap gap-3">
+			<a class="button secondary" href={withBase('/venue/')}>Getting there</a>
+			<a class="button secondary" href={withBase('/about/')}>About ETMC</a>
+		</div>
+	</div>
+</section>

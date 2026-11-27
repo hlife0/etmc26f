@@ -1,0 +1,104 @@
+# ---------------------------------------------------------------------------
+# Main settings for ETMC 2026. Start here.
+#
+# Dates: YYYY-MM-DD. Leave a date empty and the site shows "TBC".
+# Times: "HH:MM" in quotes, Hong Kong time.
+# ---------------------------------------------------------------------------
+
+site:
+  title: ETMC 2026
+  shortName: ETMC
+  edition: "2026"
+  # Official name, as in the LANG 2071 Fall 2026 call for papers.
+  fullName: HKUST Education and Technology Student Mini Conference
+  # Which edition this is; the home page shows "The 2nd <fullName>".
+  ordinal: 2nd
+  tagline: Where education meets technology.
+  description: >-
+    ETMC 2026, the 2nd HKUST Education and Technology Student Mini
+    Conference, brings together students at HKUST under the theme
+    “Navigating Education in the Digital Age: Gen Z Perspectives”.
+  # Shown on the About page and in the footer.
+  organiser: Students of LANG 2071, The Hong Kong University of Science and Technology
+  # The unit that offers the course, shown under "Organisers" on the About page.
+  organisingUnit: Center for Language Education (CLE), HKUST
+  city: Hong Kong
+  timezone: Asia/Hong_Kong
+  locale: en-GB
+
+  # Conference days (YYYY-MM-DD), earliest first (the countdown relies on
+  # this order). Sessions say which day they are on with `day: 1`, `day: 2`,
+  # ... Each day runs from its first session to its last, as set in the
+  # session files; the home page countdown follows those times.
+  # startTime and endTime below are only the usual slot, shown as text and
+  # used for days that have no sessions.
+  eventDates:
+    - 2026-11-19
+    - 2026-11-24
+    - 2026-11-26
+  startTime: "12:00"
+  endTime: "13:20"
+  format: Three days · In person
+  registrationFee: Free of charge   # leave empty to hide
+
+  venue:
+    name: The Hong Kong University of Science and Technology
+    shortName: HKUST
+    room: Room 2126D
+    roomDetail: Floor 2, Academic Building
+    lifts: Lift 19 or Lift 22   # how to reach the room's floor
+    wifi:                       # networks guests can use on campus
+      - eduroam
+      - HKUST-Guest
+    address: Clear Water Bay, Kowloon, Hong Kong
+    description: >-
+      HKUST's campus sits on a hillside above Clear Water Bay in Sai Kung, on
+      the eastern side of Kowloon. It is easily reached by bus, minibus or
+      taxi from nearby MTR stations.
+    # How to get to HKUST is on the Venue page (src/pages/venue.astro).
+    accessibility: >-
+      For accessibility enquiries, please contact the Organising Committee by
+      email.
+    officialUrl: https://hkust.edu.hk/visit
+    # This form of Path Advisor link works on phones as well as computers
+    # (interface.php?roomno=... shows a blank page on phones). It shows the
+    # route from the nearest lift (Lift 19) to the room.
+    pathAdvisorUrl: https://pathadvisor.ust.hk/search/nearest/lift/from/2126D/floor/2/at/normalized/1183,678,3
+    campusMapUrl: https://publish.ust.hk/univ/maps/Campus_Map_Color.pdf
+    mapUrl: https://www.openstreetmap.org/search?query=Hong%20Kong%20University%20of%20Science%20and%20Technology
+
+  links:
+    register:                  # (unused: registration has closed)
+    submit:                    # URL of the abstract submission form
+    contactEmail: lang2071conference@gmail.com
+    instagram: https://www.instagram.com/lang2071_conference/
+
+  # Call for papers. The rules on the Call for Papers page follow the LANG 2071
+  # course materials. Deadlines are listed in order; `time` is optional.
+  cfp:
+    # Theme and description as in the official call for papers.
+    theme: "Navigating Education in the Digital Age: Gen Z Perspectives"
+    themeDescription: >-
+      Education in Hong Kong is currently undergoing rapid transformation
+      under the influence of artificial intelligence and changing student
+      learning needs. It highlights the importance of critically examining
+      not only the opportunities offered by educational technology but also
+      its challenges, limitations, and broader impact on teaching and
+      learning practices.
+    submitVia: the LANG 2071 Canvas page
+    deadlines:
+      - label: Initial submission
+        detail: Research summary
+        date: 2026-10-18
+        time: "23:59"
+      - label: Camera-ready abstract
+        date: 2026-11-01
+        time: "18:00"
+
+  # Other key dates, if any. The key dates list on the home page and the Call
+  # for Papers page already includes the cfp deadlines and the conference
+  # days; add only confirmed dates here. Example:
+  #   - label: Slides due
+  #     date: 2026-11-16
+  #     note: 23:59 Hong Kong time
+  dates: []

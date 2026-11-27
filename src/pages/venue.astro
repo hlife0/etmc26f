@@ -1,0 +1,199 @@
+---
+import { Icon } from 'astro-icon/components';
+import PageLayout from '../layouts/PageLayout.astro';
+import { Image } from 'astro:assets';
+import ThemedPhoto from '../components/ThemedPhoto.astro';
+import PhotoCredit from '../components/PhotoCredit.astro';
+import { photos } from '../utils/photos';
+import { getSite } from '../utils/consts';
+import { formatConferenceDays } from '../utils/dates';
+
+const site = await getSite();
+const { venue } = site;
+
+// Public transport to HKUST, from the university's "How to Get There"
+// page (https://hkust.edu.hk/visit), checked on 5 November 2026.
+const transportChecked = '5 November 2026';
+const routes = [
+	{
+		entrance: 'Main (north) entrance',
+		note: 'Most convenient for the Academic Building',
+		stops: [
+			{ from: 'Diamond Hill MTR station', exit: 'Exit C2', service: 'Bus 91 or 91M' },
+			{ from: 'Choi Hung MTR station', exit: 'Exit C1', service: 'Minibus 11' },
+			{ from: 'Hang Hau MTR station', exit: 'Exit B1', service: 'Minibus 11M' },
+			{ from: 'Tiu Keng Leng MTR station', exit: 'Exit A1', service: 'Bus 792M' },
+			{ from: 'Sai Kung', service: 'Bus 792M or minibus 12' },
+		],
+	},
+	{
+		entrance: 'South entrance',
+		stops: [
+			{ from: 'Hang Hau MTR station', exit: 'Exit B1', service: 'Minibus 11' },
+			{ from: 'Po Lam MTR station', exit: 'Exit A2', service: 'Bus 91M' },
+			{ from: 'Ngau Tau Kok MTR station', exit: 'Exit A', service: 'Minibus 104' },
+			{ from: 'Clear Water Bay', service: 'Bus 91' },
+		],
+	},
+];
+---
+
+<PageLayout title="Venue" description={`${site.title} takes place at ${venue.name}, ${venue.address}. How to get to HKUST by MTR, bus, minibus, taxi or car.`}>
+	<section class="space-y-14 pt-12">
+		<div class="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-stretch">
+			<header class="flex flex-col justify-center space-y-5">
+				<p class="eyebrow">Venue</p>
+				<h1 class="page-title">{venue.shortName}, <span class="whitespace-nowrap">{site.city}</span></h1>
+				<p class="font-display text-xl font-semibold text-ink">{venue.name}</p>
+				<p class="lead">{venue.description}</p>
+				<address class="not-italic text-muted">{venue.address}</address>
+				<p class="flex items-start gap-2 font-semibold text-ink">
+					<Icon name="tabler:calendar-event" size={18} class="mt-0.5 text-accent" aria-hidden="true" />
+					<span>{formatConferenceDays(site.eventDates)}<br />{site.startTime}–{site.endTime} Hong Kong time · {venue.room}</span>
+				</p>
+				<div class="flex flex-wrap gap-3 pt-1">
+					<a class="button primary" href="#getting-here">
+						<Icon name="tabler:route" size={16} aria-hidden="true" /> Getting here
+					</a>
+					{venue.campusMapUrl && (
+						<a class="button secondary" href={venue.campusMapUrl} target="_blank" rel="noopener noreferrer">
+							<Icon name="tabler:map" size={16} aria-hidden="true" /> Campus map (PDF)
+						</a>
+					)}
+					<a class="button secondary" href={venue.mapUrl} target="_blank" rel="noopener noreferrer">
+						<Icon name="tabler:map-2" size={16} aria-hidden="true" /> Map
+					</a>
+				</div>
+			</header>
+			<ThemedPhoto class="min-h-80 lg:min-h-[30rem]" day="venueDay" night="venueNight" alt="Aerial view of the HKUST campus and Clear Water Bay" altNight="Sunrise over the sea, seen through an arch on the HKUST waterfront" width={1800} />
+		</div>
+
+		<section id="getting-here" class="scroll-mt-28 space-y-8 border-t border-border pt-12">
+			<header class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
+				<div class="space-y-3">
+					<p class="eyebrow">Getting here</p>
+					<h2 class="section-title">Getting to HKUST</h2>
+				</div>
+				<p class="text-muted">
+					HKUST is on the Clear Water Bay Peninsula in Sai Kung. The simplest way to reach the campus is by
+					MTR to a nearby station, then by bus, minibus or taxi.
+				</p>
+			</header>
+
+			<div class="grid gap-5 lg:grid-cols-3">
+				<div class="card space-y-3">
+					<h3 class="flex items-center gap-2 text-lg font-semibold text-ink">
+						<Icon name="tabler:train" size={22} class="text-highlight" aria-hidden="true" /> By MTR
+					</h3>
+					<p class="text-muted">
+						The most convenient stations are <span class="text-ink">Choi Hung</span> (Kwun Tong Line),{' '}
+						<span class="text-ink">Hang Hau</span> and <span class="text-ink">Po Lam</span> (Tseung Kwan O Line).
+						From each, continue by bus, minibus or taxi.
+					</p>
+					<p class="text-sm text-muted">
+						From Hong Kong International Airport, take the Airport Express to Kowloon Station and continue
+						by MTR.
+					</p>
+				</div>
+				<div class="card space-y-3">
+					<h3 class="flex items-center gap-2 text-lg font-semibold text-ink">
+						<Icon name="tabler:car" size={22} class="text-highlight" aria-hidden="true" /> By taxi
+					</h3>
+					<p class="text-muted">
+						Taxis are available at MTR stations, hotels and most areas of Hong Kong. Ask to be dropped at the
+						Entrance Piazza of HKUST, in front of the Academic Building.
+					</p>
+				</div>
+				<div class="card space-y-3">
+					<h3 class="flex items-center gap-2 text-lg font-semibold text-ink">
+						<Icon name="tabler:parking" size={22} class="text-highlight" aria-hidden="true" /> By car
+					</h3>
+					<p class="text-muted">
+						Visitors park in the public car park near the South Entrance. For rates and registration, see{' '}
+						<a class="text-accent underline" href="https://cmo.hkust.edu.hk/Campus_Access_Parking" target="_blank" rel="noopener noreferrer">Campus Access and Parking</a>{' '}
+						or call Campus Security on 2358 6483.
+					</p>
+				</div>
+			</div>
+
+			<div class="space-y-4">
+				<h3 class="flex items-center gap-2 text-lg font-semibold text-ink">
+					<Icon name="tabler:bus" size={22} class="text-highlight" aria-hidden="true" /> By bus or minibus
+				</h3>
+				<div class="grid gap-5 lg:grid-cols-2">
+					{routes.map((group) => (
+						<div class="card space-y-3">
+							<div>
+								<p class="font-display font-semibold text-ink">To the {group.entrance.toLowerCase()}</p>
+								{group.note && <p class="text-sm text-accent">{group.note}</p>}
+							</div>
+							<table class="routes w-full text-left text-sm">
+								<thead class="sr-only">
+									<tr><th>From</th><th>Service</th></tr>
+								</thead>
+								<tbody>
+									{group.stops.map((stop) => (
+										<tr>
+											<td class="text-ink">{stop.from}{stop.exit && <span class="block text-xs text-muted">{stop.exit}</span>}</td>
+											<td class="font-semibold text-ink">{stop.service}</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+						</div>
+					))}
+				</div>
+				<p class="text-sm text-muted">
+					Source: <a class="underline" href={venue.officialUrl} target="_blank" rel="noopener noreferrer">HKUST visitor information</a>,
+					checked {transportChecked}. Routes and timetables may change, so please check before you travel.
+				</p>
+			</div>
+		</section>
+
+		<section class="grid gap-8 border-t border-border pt-12 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-center">
+			<figure class="landmark">
+				<Image class="aspect-[4/3] w-full rounded-[20px] border border-border object-cover" src={photos.landmark} alt="The red sundial sculpture on the piazza in front of the HKUST Academic Building" width={1200} loading="lazy" />
+				<figcaption class="mt-2 text-xs text-muted"><PhotoCredit id="landmark" /></figcaption>
+			</figure>
+			<div class="space-y-4">
+				<p class="eyebrow">On campus</p>
+				<h2 class="section-title">Finding {venue.room}</h2>
+				<p class="text-muted">
+					From the main entrance, cross the Entrance Piazza, with the red sundial known as the Red Bird, to
+					the Academic Building. {venue.room} is on {venue.roomDetail}{venue.lifts && `, reached by ${venue.lifts}`}.
+				</p>
+				{venue.wifi.length > 0 && (
+					<p class="flex items-start gap-2 text-muted">
+						<Icon name="tabler:wifi" size={18} class="mt-1 shrink-0 text-highlight" aria-hidden="true" />
+						<span>Wi-Fi: {venue.wifi.join(' or ')}</span>
+					</p>
+				)}
+				<div class="flex flex-wrap gap-3">
+					{venue.pathAdvisorUrl && (
+						<a class="button primary" href={venue.pathAdvisorUrl} target="_blank" rel="noopener noreferrer">
+							<Icon name="tabler:route" size={16} aria-hidden="true" /> Directions in Path Advisor
+						</a>
+					)}
+				</div>
+				<p class="text-sm text-muted">{venue.accessibility}</p>
+			</div>
+		</section>
+	</section>
+</PageLayout>
+
+<style>
+	.routes tr + tr td {
+		border-top: 1px solid var(--color-border);
+	}
+
+	.routes td {
+		padding: 0.6rem 0;
+		vertical-align: top;
+	}
+
+	.routes td + td {
+		padding-left: 1rem;
+		text-align: right;
+		white-space: nowrap;
+	}
+</style>

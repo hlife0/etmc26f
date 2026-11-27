@@ -1,0 +1,108 @@
+---
+import { editionName, getSite } from '../utils/consts';
+import { withBase } from '../utils/slugify';
+import { formatConferenceDays } from '../utils/dates';
+import { Icon } from 'astro-icon/components';
+import Clock from './Clock.astro';
+import Logo from './Logo.astro';
+
+const site = await getSite();
+const { venue } = site;
+
+const explore = [
+  { href: '/about/', label: 'About' },
+  { href: '/call-for-papers/', label: 'Call for Papers' },
+  { href: '/program/', label: 'Programme' },
+  { href: '/speakers/', label: 'Speakers' },
+  { href: '/venue/', label: 'Venue' },
+  { href: '/news/', label: 'News' },
+];
+
+const info = [
+  { href: '/register/', label: 'Registration' },
+  { href: '/about/#organisers', label: 'Organisers' },
+  { href: '/about/#contact', label: 'Contact' },
+  { href: '/about/#faq', label: 'FAQ' },
+  { href: '/credits/', label: 'Photo and site credits' },
+];
+---
+
+<footer class="bg-surface">
+  <div class="palette-bar" aria-hidden="true"></div>
+  <div class="content-shell py-12">
+    <div class="grid gap-10 border-b border-border pb-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+      <div class="space-y-4">
+        <a href={withBase('/')} class="flex items-center gap-4">
+          <Logo size={64} />
+          <span class="font-display text-2xl font-bold tracking-tight text-ink">{site.title}</span>
+        </a>
+        <p class="max-w-sm text-sm text-muted">{editionName(site)}</p>
+        <p class="text-sm font-semibold text-ink">
+          {formatConferenceDays(site.eventDates)}<br />
+          {site.startTime}–{site.endTime} Hong Kong time<br />
+          {venue.shortName}, {site.city}
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <p class="eyebrow">Conference</p>
+        <ul class="grid list-none gap-2 p-0 text-sm">
+          {explore.map((item) => <li><a class="text-muted transition-colors hover:text-ink" href={withBase(item.href)}>{item.label}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <p class="eyebrow">Information</p>
+        <ul class="grid list-none gap-2 p-0 text-sm">
+          {info.map((item) => <li><a class="text-muted transition-colors hover:text-ink" href={withBase(item.href)}>{item.label}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <p class="eyebrow">Venue and contact</p>
+        <p class="text-muted">
+          <span class="font-semibold text-ink">{venue.name}</span><br />
+          {venue.address}<br />
+          <span class="text-xs">{venue.room}{venue.roomDetail && `, ${venue.roomDetail}`}</span>
+        </p>
+        <p class="flex flex-wrap gap-x-3 gap-y-1">
+          {venue.pathAdvisorUrl && (
+            <a class="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-ink" href={venue.pathAdvisorUrl} target="_blank" rel="noopener noreferrer">
+              <Icon name="tabler:route" size={16} aria-hidden="true" />HKUST Path Advisor
+            </a>
+          )}
+          <a class="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-ink" href={venue.officialUrl} target="_blank" rel="noopener noreferrer">
+            <Icon name="tabler:map-pin" size={16} aria-hidden="true" />Visiting HKUST
+          </a>
+        </p>
+        {site.registrationFee && <p class="text-muted">Registration fee: <span class="font-semibold text-ink">{site.registrationFee}</span></p>}
+        {site.links.contactEmail && (
+          <a class="inline-flex items-center gap-2 text-muted transition-colors hover:text-ink" href={`mailto:${site.links.contactEmail}`}>
+            <Icon name="tabler:mail" size={16} aria-hidden="true" />
+            {site.links.contactEmail}
+          </a>
+        )}
+        {site.links.instagram && (
+          <a class="flex w-fit items-center gap-2 text-muted transition-colors hover:text-ink" href={site.links.instagram} target="_blank" rel="noopener noreferrer">
+            <Icon name="tabler:brand-instagram" size={16} aria-hidden="true" />
+            @{site.links.instagram.replace(/\/$/, '').split('/').pop()}
+          </a>
+        )}
+      </div>
+    </div>
+
+    <div class="grid gap-6 pt-8 md:flex md:items-end md:justify-between">
+      <div class="max-w-xl space-y-2 text-xs text-muted">
+        <p>© {site.edition} {site.shortName} Organising Committee. {site.organiser}.</p>
+        <p>
+          Built on the <a class="underline hover:text-ink" href="https://github.com/roicort/summit" target="_blank" rel="noopener noreferrer">Summit</a> template by Rodrigo Cortez (BSD 3-Clause).
+          Photos by the photographers listed on the <a class="underline hover:text-ink" href={withBase('/credits/')}>credits page</a>.
+        </p>
+      </div>
+      <div class="flex items-baseline gap-3 md:justify-end">
+        <p class="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{site.city}</p>
+        <Clock timeZone={site.timezone} locale="en-GB" hour12={false} showSeconds={false} />
+      </div>
+    </div>
+  </div>
+</footer>

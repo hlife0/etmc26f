@@ -1,0 +1,28 @@
+# Organising committee, shown on the About page. Only entries with a `name`
+# are shown, and the section stays hidden until at least one is filled in.
+# The roles below are placeholders: replace them with the committee's real
+# roles before adding names.
+
+- id: chair
+  role: Conference Chair
+  duties: Leads the organising team, opens and closes the conference.
+
+- id: programme
+  role: Programme Chair
+  duties: Runs the call for papers, the review of abstracts and the programme.
+
+- id: session-chairs
+  role: Session Chairs
+  duties: Introduce presenters, keep time and moderate questions in each session.
+
+- id: logistics
+  role: Logistics and Registration
+  duties: Venue, room set-up, registration desk and name badges.
+
+- id: web
+  role: Web and Publicity
+  duties: Maintains this website and the conference announcements.
+
+- id: awards
+  role: Awards
+  duties: Coordinates the judging of the Best Presentation Award.

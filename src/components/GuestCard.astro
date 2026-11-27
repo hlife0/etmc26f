@@ -1,0 +1,119 @@
+---
+// One invited speaker: photo, name, position and affiliation. `full` adds
+// the short biography and a link to the speaker's HKUST profile page.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+	guest: {
+		name: string;
+		role?: string;
+		affiliation?: string;
+		photo?: ImageMetadata;
+		photoAlt?: string;
+		bio?: string;
+		url?: string;
+	};
+	size?: 'sm' | 'md' | 'lg';
+	full?: boolean;
+}
+
+const { guest, size = 'md', full = false } = Astro.props;
+const px = { sm: 44, md: 64, lg: 112 }[size];
+const initials = guest.name.replace(/^(Prof\.|Dr|Ms|Mr|Mrs)\s+/, '').split(/\s+/).map((part) => part[0]).join('').slice(0, 2);
+---
+
+<div class:list={['guest', `guest-${size}`]}>
+	{guest.photo ? (
+		<Image class="guest-photo" src={guest.photo} alt={guest.photoAlt ?? guest.name} width={px} height={px} densities={[1, 2]} />
+	) : (
+		<span class="guest-photo guest-initials" aria-hidden="true">{initials}</span>
+	)}
+	<div class="min-w-0">
+		<p class="guest-name">{guest.name}</p>
+		{guest.role && <p class="guest-meta">{guest.role}</p>}
+		{guest.affiliation && <p class="guest-meta">{guest.affiliation}</p>}
+		{full && guest.bio && <p class="guest-bio">{guest.bio}</p>}
+		{full && guest.url && (
+			<a class="guest-link" href={guest.url} target="_blank" rel="noopener noreferrer">
+				HKUST profile <Icon name="tabler:external-link" size={14} aria-hidden="true" />
+			</a>
+		)}
+	</div>
+</div>
+
+<style>
+	.guest {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.9rem;
+	}
+
+	.guest-lg {
+		gap: 1.4rem;
+	}
+
+	.guest-photo {
+		flex-shrink: 0;
+		width: var(--size);
+		height: var(--size);
+		border-radius: 999px;
+		object-fit: cover;
+		border: 1px solid var(--color-border);
+	}
+
+	.guest-sm .guest-photo { --size: 2.75rem; }
+	.guest-md .guest-photo { --size: 4rem; }
+	.guest-lg .guest-photo { --size: 7rem; }
+
+	.guest-initials {
+		display: grid;
+		place-items: center;
+		background: var(--color-yale);
+		color: #fff;
+		font-family: var(--font-display);
+		font-weight: 700;
+	}
+
+	.guest-name {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: 1.05rem;
+		font-weight: 600;
+		line-height: 1.3;
+		color: var(--color-ink);
+	}
+
+	.guest-lg .guest-name {
+		font-size: 1.3rem;
+	}
+
+	.guest-meta {
+		margin: 0.1rem 0 0;
+		font-size: 0.86rem;
+		line-height: 1.4;
+		color: var(--color-muted);
+	}
+
+	.guest-bio {
+		margin: 0.75rem 0 0;
+		font-size: 0.95rem;
+		line-height: 1.6;
+		color: var(--color-muted);
+	}
+
+	.guest-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		margin-top: 0.6rem;
+		font-size: 0.86rem;
+		font-weight: 600;
+		color: var(--color-accent);
+	}
+
+	.guest-link:hover {
+		text-decoration: underline;
+	}
+</style>

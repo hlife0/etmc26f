@@ -1,0 +1,18 @@
+---
+import { getEntry } from 'astro:content';
+import type { PhotoId } from '../utils/photos';
+
+interface Props {
+	id: PhotoId;
+	class?: string;
+}
+
+const { id, class: className } = Astro.props;
+const photo = await getEntry('photos', id);
+if (!photo) throw new Error(`Missing credit for photo "${id}" in src/content/photos.yml`);
+const { author, license, licenseUrl, sourceUrl } = photo.data;
+---
+
+<span class={className}>
+	Photo: <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{author}</a>{', '}{licenseUrl ? <a href={licenseUrl} target="_blank" rel="noopener noreferrer">{license}</a> : license}
+</span>

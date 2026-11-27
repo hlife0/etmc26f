@@ -1,0 +1,129 @@
+---
+// A wide photo band with a call to action, used near the end of the home page.
+import PhotoCredit from './PhotoCredit.astro';
+import ThemedPhoto from './ThemedPhoto.astro';
+import { withBase } from '../utils/slugify';
+import { isPast } from '../utils/dates';
+
+interface Action {
+	label: string;
+	href: string;
+	external?: boolean;
+	/** Hide the action once this moment (see hkMoment) has passed. */
+	ends?: string;
+}
+
+interface Props {
+	eyebrow: string;
+	title: string;
+	copy: string;
+	alt: string;
+	altNight?: string;
+	actions: Action[];
+}
+
+const { eyebrow, title, copy, alt, altNight, actions } = Astro.props;
+---
+
+<section class="feature">
+	<ThemedPhoto class="feature-photo" day="featureDay" night="featureNight" alt={alt} altNight={altNight} width={2000} credit={false} />
+	<div class="feature-overlay" aria-hidden="true"></div>
+	<div class="feature-content">
+		<p class="eyebrow">{eyebrow}</p>
+		<h2 class="font-display text-3xl font-bold leading-tight sm:text-5xl">{title}</h2>
+		<p class="max-w-xl text-lg leading-relaxed opacity-90">{copy}</p>
+		<div class="flex flex-wrap gap-3 pt-2">
+			{actions.map((action, index) => (
+				<a
+					class:list={['button', index === 0 ? 'primary' : 'feature-secondary', action.ends && ['hide-if-past', { 'is-past': isPast(action.ends) }]]}
+					data-ends={action.ends}
+					href={action.external ? action.href : withBase(action.href)}
+					{...(action.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+				>
+					{action.label}
+				</a>
+			))}
+		</div>
+	</div>
+	<p class="feature-credit">
+		<PhotoCredit id="featureDay" class="only-day" />
+		<PhotoCredit id="featureNight" class="only-night" />
+	</p>
+</section>
+
+<style>
+	.feature {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		align-items: end;
+		min-height: clamp(26rem, 60vh, 36rem);
+		overflow: hidden;
+		border-radius: 28px;
+		color: #fff;
+	}
+
+	.feature :global(.feature-photo) {
+		position: absolute;
+		inset: 0;
+		z-index: -2;
+		border: 0;
+		border-radius: 0;
+	}
+
+	.feature-overlay {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		background:
+			linear-gradient(0deg, rgb(3 16 28 / 84%) 0%, rgb(3 16 28 / 36%) 55%, rgb(3 16 28 / 5%) 100%),
+			linear-gradient(90deg, rgb(4 65 107 / 50%) 0%, transparent 70%);
+	}
+
+	.feature-content {
+		display: grid;
+		gap: 1rem;
+		max-width: 44rem;
+		padding: clamp(1.75rem, 5vw, 3.5rem);
+	}
+
+	.feature-content .eyebrow {
+		color: var(--color-honey);
+	}
+
+	.feature :global(.feature-secondary) {
+		border-color: rgb(255 255 255 / 45%);
+		background: rgb(255 255 255 / 12%);
+		color: #fff;
+		-webkit-backdrop-filter: blur(8px);
+		backdrop-filter: blur(8px);
+	}
+
+	.feature-credit {
+		position: absolute;
+		right: 1.25rem;
+		bottom: 1rem;
+		margin: 0;
+		font-size: 0.68rem;
+		color: rgb(255 255 255 / 75%);
+	}
+
+	.feature-credit :global(a) {
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	@media (max-width: 720px) {
+		.feature-credit {
+			position: static;
+			padding: 0 1.75rem 1.25rem;
+		}
+
+		.feature {
+			flex-direction: column;
+			align-items: stretch;
+			justify-content: end;
+		}
+	}
+</style>

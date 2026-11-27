@@ -1,0 +1,76 @@
+---
+// The conference theme and the areas of focus, as in the official call for
+// papers (site-config.yml `cfp`, and src/content/themes.yml).
+import { getList } from '../utils/lists';
+import { getSite } from '../utils/consts';
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+	eyebrow?: string;
+	/** Show the theme description above the areas of focus. */
+	description?: boolean;
+}
+
+const { eyebrow = 'Conference theme', description = true } = Astro.props;
+const site = await getSite();
+const areas = (await getList('themes')).map((entry) => entry.data);
+
+// Each area carries one colour of the ETMC palette, in palette order.
+const swatches = ['--color-cyan', '--color-honey', '--color-tomato', '--color-red', '--color-yale'];
+---
+
+<section class="space-y-8">
+	<header class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
+		<div class="space-y-3">
+			<p class="eyebrow">{eyebrow}</p>
+			<h2 class="section-title">{site.cfp?.theme}</h2>
+		</div>
+		{description && site.cfp?.themeDescription && <p class="text-muted">{site.cfp.themeDescription}</p>}
+	</header>
+	<div class="space-y-3">
+		<p class="text-sm font-semibold uppercase tracking-[0.18em] text-muted">Areas of focus</p>
+		<ul class="grid list-none gap-4 p-0 sm:grid-cols-2 xl:grid-cols-4">
+			{areas.map((area, index) => (
+				<li class="area" style={`--swatch: var(${swatches[index % swatches.length]})`}>
+					<span class="area-swatch" aria-hidden="true"></span>
+					<span class="area-icon"><Icon name={area.icon} size={22} stroke-width={1.6} aria-hidden="true" /></span>
+					<span class="font-display text-lg font-semibold leading-snug text-ink">{area.title}</span>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.area {
+		display: flex;
+		flex-direction: column;
+		gap: 0.9rem;
+		padding: 1.4rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-card);
+		background: var(--color-surface);
+	}
+
+	.area-swatch {
+		width: 2.75rem;
+		height: 4px;
+		border-radius: 999px;
+		background: var(--swatch);
+	}
+
+	.area-icon {
+		display: inline-grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border-radius: 14px;
+		background: color-mix(in oklab, var(--color-brand) 10%, var(--color-surface));
+		color: var(--color-brand);
+	}
+
+	:global(:root[data-theme='dark']) .area-icon {
+		background: color-mix(in oklab, var(--color-accent) 14%, var(--color-surface));
+		color: var(--color-accent);
+	}
+</style>

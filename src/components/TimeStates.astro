@@ -1,0 +1,26 @@
+---
+// Keeps time-dependent labels current without a rebuild. Pages are built
+// ahead of time, so states such as "Closed" or "Next" are set when the page
+// loads, and again every minute:
+//   [data-ends="<ISO time>"]  gets .is-past once that moment has passed;
+//   [data-sequence]           gives .is-next to its first direct child
+//                             with data-ends that has not passed.
+// Global CSS: .show-if-past, .show-if-next and .hide-if-past act on the
+// element itself; .when-past and .when-next on the nearest [data-ends].
+---
+
+<script>
+	const update = () => {
+		const now = Date.now();
+		document.querySelectorAll<HTMLElement>('[data-ends]').forEach((element) => {
+			element.classList.toggle('is-past', Date.parse(element.dataset.ends ?? '') < now);
+		});
+		document.querySelectorAll<HTMLElement>('[data-sequence]').forEach((group) => {
+			const items = [...group.querySelectorAll<HTMLElement>(':scope > [data-ends]')];
+			const next = items.find((item) => !item.classList.contains('is-past'));
+			items.forEach((item) => item.classList.toggle('is-next', item === next));
+		});
+	};
+	update();
+	setInterval(update, 60_000);
+</script>

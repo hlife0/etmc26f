@@ -1,0 +1,139 @@
+---
+import { getCollection } from 'astro:content';
+import InvitedSpeakers from '../components/InvitedSpeakers.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Themes from '../components/Themes.astro';
+import ProgramTimeline from '../components/ProgramTimeline.astro';
+import KeyDates from '../components/KeyDates.astro';
+import FeatureBand from '../components/FeatureBand.astro';
+import { editionName, getSite } from '../utils/consts';
+import { formatConferenceDays, formatDate } from '../utils/dates';
+import { getDayWindows } from '../utils/sessions';
+import { withBase } from '../utils/slugify';
+
+const site = await getSite();
+const news = (await getCollection('news'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
+
+// Countdown: each day runs from its first session to its last (the programme
+// differs from day to day), as "start|end" pairs. The small line under the
+// countdown follows its state; {day} and {days} are filled in by the script.
+const countdownTo = (await getDayWindows(site)).map(({ start, end }) => `${start}|${end}`).join(',');
+const countdownDetail = {
+	before: 'to the first session',
+	during: `Day {day} of {days} · ${site.venue.shortName}, ${site.city}`,
+	between: 'until the next session',
+	after: '',
+};
+
+---
+
+<PageLayout title={site.title} description={site.description}>
+	<Hero
+		eyebrow={`HKUST · ${site.city}`}
+		title={site.shortName}
+		titleAccent={site.edition}
+		subtitle={editionName(site)}
+		description={`Under the theme “${site.cfp?.theme}”, students at The Hong Kong University of Science and Technology discuss how digital tools influence the learning habits, expectations and academic experiences of Gen Z.`}
+		alt="The HKUST campus above Clear Water Bay by day; Victoria Harbour from the Peak by night"
+		actions={[
+			{ label: 'Register', href: '/register/' },
+			{ label: 'View the programme', href: '/program/' },
+		]}
+		facts={[
+			{ label: 'Dates', value: formatConferenceDays(site.eventDates, { short: true }), detail: `${site.edition} · ${site.startTime}–${site.endTime} HKT` },
+			{ label: 'Venue', value: site.city, detail: [site.venue.room, site.venue.shortName].filter(Boolean).join(', ') },
+			countdownTo
+				? { label: 'Countdown', value: `Starts ${formatDate(site.eventDates[0]!)}`, detail: `${site.startTime} HKT`, countdownTo, countdownDetail }
+				: { label: 'Format', value: site.format },
+		]}
+	/>
+
+	<About />
+
+	<Themes />
+
+	<section class="space-y-8">
+		<header class="flex flex-wrap items-end justify-between gap-4">
+			<div class="max-w-2xl space-y-3">
+				<p class="eyebrow">Invited speakers</p>
+				<h2 class="section-title">Keynote speech and panel discussion</h2>
+			</div>
+			<a class="button secondary" href={withBase('/speakers/')}>All speakers</a>
+		</header>
+		<InvitedSpeakers />
+	</section>
+
+	<section class="grid gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+		<div class="space-y-6">
+			<header class="flex flex-wrap items-end justify-between gap-4">
+				<div class="space-y-3">
+					<p class="eyebrow">Programme at a glance</p>
+					<h2 class="section-title">Three days, four 3MT sessions</h2>
+				</div>
+				<a class="button secondary" href={withBase('/program/')}>Full programme</a>
+			</header>
+			<ProgramTimeline compact />
+			<p class="text-sm text-muted">{formatConferenceDays(site.eventDates)}, {site.startTime}–{site.endTime}, at {site.venue.shortName}, {site.city}. The programme is tentative and may change.</p>
+		</div>
+		<div class="space-y-6">
+			{((site.cfp?.deadlines.length ?? 0) > 0 || site.dates.length > 0) && (
+				<>
+					<header class="space-y-3">
+						<p class="eyebrow">Key dates</p>
+						<h2 class="section-title">Plan ahead</h2>
+					</header>
+					<KeyDates />
+				</>
+			)}
+			<header class="space-y-3">
+				<p class="eyebrow">Venue</p>
+				<h2 class="section-title">{site.venue.shortName}, {site.city}</h2>
+			</header>
+			<div class="card space-y-3">
+				<p class="text-muted">{site.venue.name}, Clear Water Bay. All sessions take place in {site.venue.room} ({site.venue.roomDetail}); Path Advisor gives step-by-step directions from anywhere on campus.</p>
+				<div class="flex flex-wrap gap-3">
+					{site.venue.pathAdvisorUrl && <a class="button primary w-fit" href={site.venue.pathAdvisorUrl} target="_blank" rel="noopener noreferrer">Open Path Advisor</a>}
+					<a class="button secondary w-fit" href={withBase('/venue/')}>Getting to HKUST</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<FeatureBand
+		eyebrow="Join us"
+		title="See you at HKUST."
+		copy={`${formatConferenceDays(site.eventDates)}, ${site.startTime}–${site.endTime}, at ${site.venue.shortName}, ${site.city}. Join us for a keynote speech, a panel discussion and four sessions of research presentations on education and technology.`}
+		alt="Sharp Island in Sai Kung, seen from the air"
+		altNight="Victoria Harbour at blue hour, seen from Sky100"
+		actions={[
+			{ label: 'Register', href: '/register/' },
+			{ label: 'Plan your visit', href: '/venue/' },
+		]}
+	/>
+
+	{news.length > 0 && (
+		<section class="space-y-6">
+			<header class="flex flex-wrap items-end justify-between gap-4">
+				<div class="space-y-3">
+					<p class="eyebrow">News</p>
+					<h2 class="section-title">Latest updates</h2>
+				</div>
+				<a class="button secondary" href={withBase('/news/')}>All news</a>
+			</header>
+			<div class="grid gap-5 md:grid-cols-3">
+				{news.map((entry) => (
+					<a class="card group flex flex-col gap-3 transition hover:-translate-y-1" href={withBase(`/news/${entry.id}/`)}>
+						<time class="text-sm text-muted" datetime={entry.data.pubDate.toISOString()}>{formatDate(entry.data.pubDate)}</time>
+						<h3 class="text-lg font-semibold leading-snug text-ink">{entry.data.title}</h3>
+						<p class="text-[0.95rem] text-muted">{entry.data.description}</p>
+						<span class="mt-auto pt-2 text-sm font-semibold text-accent">Read more →</span>
+					</a>
+				))}
+			</div>
+		</section>
+	)}
+</PageLayout>

@@ -1,0 +1,37 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import ProgramTimeline from '../../components/ProgramTimeline.astro';
+import { getSite } from '../../utils/consts';
+import { formatConferenceDays, formatDateRange } from '../../utils/dates';
+import { withBase } from '../../utils/slugify';
+
+const site = await getSite();
+---
+
+<PageLayout title="Programme" description={`The programme of ${site.title}: sessions, times and rooms.`}>
+	<section class="space-y-10 pt-12">
+		<header class="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-end">
+			<div class="space-y-4">
+				<p class="eyebrow">Programme · {formatDateRange(site.eventDates)}</p>
+				<h1 class="page-title">Conference programme</h1>
+				<p class="lead">
+					{formatConferenceDays(site.eventDates)}, {site.startTime}–{site.endTime} Hong Kong time, at {site.venue.name}, {site.city}.
+					All sessions take place in {site.venue.room}{site.venue.roomDetail && ` (${site.venue.roomDetail})`}.
+					The conference opens with opening remarks, a keynote speech and a panel discussion, followed by
+					four sessions of 3-Minute Thesis (3MT) presentations and the closing ceremony.
+				</p>
+			</div>
+			<div class="flex flex-wrap gap-3 lg:justify-end">
+				{site.eventDates.length > 0 && (
+					<a class="button primary" href={withBase('/program.ics')} download="etmc-2026.ics">Add to calendar</a>
+				)}
+				<a class="button secondary" href={withBase('/speakers/')}>Meet the speakers</a>
+			</div>
+		</header>
+		<p class="card text-sm text-muted">
+			The programme and running order are tentative and may change. Each presenter has five minutes for
+			the presentation and questions.
+		</p>
+		<ProgramTimeline />
+	</section>
+</PageLayout>

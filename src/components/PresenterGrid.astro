@@ -1,0 +1,120 @@
+---
+// Student presenters for the Speakers page, grouped by programme session in
+// running order. Each card shows the abstract title and the presenter's bio;
+// the full abstract is on the presenter's own page.
+import { getSessions, sessionHref } from '../utils/sessions';
+import { getList } from '../utils/lists';
+import { getSite } from '../utils/consts';
+import { formatDayMonth, formatTimeRange } from '../utils/dates';
+import { withBase } from '../utils/slugify';
+
+const site = await getSite();
+const profiles = new Map((await getList('speakers')).map((entry) => [entry.data.id, entry.data]));
+const sessions = (await getSessions()).filter((session) => session.data.presenters.length > 0);
+const groups = sessions.map((session) => ({
+	session,
+	people: session.data.presenters.map((item) => (item.speaker ? profiles.get(item.speaker) : undefined)).filter((person) => person !== undefined),
+}));
+const scheduled = new Set(groups.flatMap((group) => group.people.map((person) => person.id)));
+const unscheduled = [...profiles.values()].filter((person) => !scheduled.has(person.id));
+
+const initials = (name: string) => {
+	const parts = name.split(/\s+/).filter(Boolean);
+	return `${parts[0]?.[0] ?? ''}${parts.length > 1 ? parts[parts.length - 1]![0] : ''}`.toUpperCase();
+};
+---
+
+<div class="space-y-14">
+	{[...groups.map(({ session, people }) => ({
+		id: session.id,
+		title: session.data.title,
+		when: `${site.eventDates[session.data.day - 1] ? formatDayMonth(site.eventDates[session.data.day - 1]!) : `Day ${session.data.day}`} · ${formatTimeRange(session.data.startsAt, session.data.endsAt)}`,
+		href: sessionHref(session),
+		people,
+	})), ...(unscheduled.length > 0 ? [{ id: 'more', title: 'More presenters', when: '', href: '', people: unscheduled }] : [])].map((group) => (
+		<section id={group.id} class="scroll-mt-28 space-y-6">
+			<header class="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
+				<div class="space-y-1">
+					{group.when && <p class="eyebrow">{group.when}</p>}
+					<h2 class="text-2xl font-semibold text-ink sm:text-3xl">{group.title}</h2>
+				</div>
+				{group.href && <a class="text-sm font-semibold text-accent hover:underline" href={withBase(group.href)}>Session details →</a>}
+			</header>
+			<div class="grid gap-5 md:grid-cols-2">
+				{group.people.map((person) => (
+					<a class="presenter-card group" href={withBase(`/speakers/${person.id}/`)}>
+						<div class="flex items-center gap-4">
+							<span class="monogram monogram-lg" aria-hidden="true">{initials(person.name)}</span>
+							<div class="min-w-0">
+								<h3 class="text-lg font-semibold text-ink">{person.name}</h3>
+								{person.programme && <p class="text-sm text-muted">{person.programme}</p>}
+							</div>
+						</div>
+						{person.title && <p class="abstract-title"><span class="eyebrow">Abstract</span>{person.title}</p>}
+						{person.bio && <p class="text-[0.95rem] leading-relaxed text-muted">{person.bio}</p>}
+					</a>
+				))}
+			</div>
+		</section>
+	))}
+</div>
+
+<style>
+	.monogram {
+		display: inline-grid;
+		flex-shrink: 0;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 999px;
+		background: linear-gradient(135deg, var(--color-yale), color-mix(in oklab, var(--color-yale) 45%, var(--color-cyan)));
+		color: var(--color-brand-contrast);
+		font-family: var(--font-display);
+		font-size: 0.85rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+	}
+
+	:global(:root[data-theme='dark']) .monogram {
+		background: linear-gradient(135deg, var(--color-honey), color-mix(in oklab, var(--color-honey) 55%, var(--color-tomato)));
+	}
+
+	.monogram-lg {
+		width: 3.25rem;
+		height: 3.25rem;
+		font-size: 1rem;
+	}
+
+	.presenter-card {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		padding: 1.5rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-card);
+		background: var(--color-surface);
+		transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+	}
+
+	.presenter-card:hover {
+		transform: translateY(-3px);
+		border-color: color-mix(in oklab, var(--color-accent) 45%, var(--color-border));
+		box-shadow: 0 24px 50px -30px color-mix(in oklab, var(--color-ink) 35%, transparent);
+	}
+
+	.abstract-title {
+		display: grid;
+		gap: 0.3rem;
+		padding: 0.85rem 1rem;
+		border-left: 2px solid var(--color-accent);
+		border-radius: 0 12px 12px 0;
+		background: color-mix(in oklab, var(--color-accent) 7%, var(--color-surface));
+		color: var(--color-ink);
+		font-size: 0.95rem;
+		line-height: 1.55;
+	}
+
+	.abstract-title .eyebrow {
+		font-size: 0.6rem;
+	}
+</style>

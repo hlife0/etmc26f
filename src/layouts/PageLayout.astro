@@ -1,0 +1,19 @@
+---
+import type { ImageMetadata } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+	title?: string;
+	description?: string;
+	image?: ImageMetadata;
+	noindex?: boolean;
+}
+
+const { title, description, image, noindex } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} image={image} noindex={noindex}>
+	<div class="flex flex-col space-y-[var(--grid-cell)] pb-[var(--grid-cell)] min-h-[calc(100vh-var(--grid-cell))]">
+		<slot />
+	</div>
+</BaseLayout>

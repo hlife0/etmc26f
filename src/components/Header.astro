@@ -1,0 +1,170 @@
+---
+import { getSite } from "../utils/consts";
+import { withBase } from "../utils/slugify";
+import HeaderLink from "./HeaderLink.astro";
+import Logo from "./Logo.astro";
+import SearchModal from "./SearchModal.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import { Icon } from "astro-icon/components";
+
+const site = await getSite();
+// Registration has closed; the Register button leads to a page that says so.
+const registerHref = withBase("/register/");
+
+const navItems = [
+  { href: "/about/", label: "About" },
+  { href: "/call-for-papers/", label: "Call for Papers" },
+  { href: "/program/", label: "Programme" },
+  { href: "/speakers/", label: "Speakers" },
+  { href: "/venue/", label: "Venue" },
+  { href: "/news/", label: "News" },
+];
+---
+
+<header class="fixed w-full z-30 flex items-center">
+  <div class="content-shell w-full h-full">
+    <div
+      class="grid h-full grid-cols-[1fr_auto] grid-rows-[auto_auto] items-center xl:grid-cols-[auto_1fr_auto] xl:grid-rows-1"
+    >
+      <a href={withBase("/")} class="flex items-center gap-3" aria-label={`${site.title} home`}>
+        <Logo size={42} />
+        <span class="flex flex-col leading-none">
+          <span class="font-[family-name:var(--font-display)] text-[0.95rem] font-bold tracking-[0.04em] text-ink">
+            {site.shortName}<span class="text-accent"> {site.edition}</span>
+          </span>
+          <span class="mt-1 hidden text-[0.58rem] font-semibold uppercase tracking-[0.28em] text-muted sm:block">
+            HKUST · {site.city}
+          </span>
+        </span>
+      </a>
+      <nav
+        aria-label="Main"
+        class="hidden xl:flex items-center gap-5 overflow-x-auto overflow-y-visible pt-1 pb-0.5 text-[0.68rem] font-semibold tracking-[0.2em] uppercase text-muted [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden col-span-2 xl:col-auto xl:justify-self-center [html[data-nav='open']_&]:flex [html[data-nav='open']_&]:flex-col [html[data-nav='open']_&]:items-start [html[data-nav='open']_&]:gap-3 [html[data-nav='open']_&]:py-4 [html[data-nav='open']_&]:w-full [html[data-nav='open']_&]:col-span-2 [html[data-nav='open']_&]:justify-self-stretch"
+      >
+        {navItems.map((item) => (
+          <HeaderLink href={item.href} class="nav-link">{item.label}</HeaderLink>
+        ))}
+        {/* Phones hide the Register button, so the menu carries the link instead. */}
+        <a class="nav-link sm:hidden" href={registerHref}>Registration</a>
+      </nav>
+      <div class="flex items-center gap-2 md:gap-3 shrink-0 justify-end">
+        <button
+          class="header-button xl:hidden"
+          type="button"
+          id="nav-toggle"
+          aria-label="Toggle navigation"
+          aria-pressed="false"
+        >
+          <span class="inline-flex [html[data-nav='open']_&]:hidden" aria-hidden="true">
+            <Icon name="tabler:menu-2" size={18} stroke-width={1.6} />
+          </span>
+          <span class="hidden [html[data-nav='open']_&]:inline-flex" aria-hidden="true">
+            <Icon name="tabler:x" size={18} stroke-width={1.6} />
+          </span>
+        </button>
+        <SearchModal />
+        <ThemeToggle />
+        <a class="button primary hidden min-h-9! px-4! sm:inline-flex" href={registerHref}>Register</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  const applyNav = (state) => {
+    const isOpen = state === "open";
+    document.documentElement.dataset.nav = isOpen ? "open" : "closed";
+    const button = document.getElementById("nav-toggle");
+    if (button) button.setAttribute("aria-pressed", isOpen ? "true" : "false");
+  };
+
+  const toggleNav = () => {
+    const current =
+      document.documentElement.dataset.nav === "open" ? "open" : "closed";
+    applyNav(current === "open" ? "closed" : "open");
+  };
+
+  applyNav("closed");
+
+  const navButton = document.getElementById("nav-toggle");
+  if (navButton) {
+    navButton.addEventListener("click", toggleNav);
+  }
+
+  const navElement = document.querySelector("header nav");
+  document.querySelectorAll("header nav a").forEach((link) => {
+    link.addEventListener("click", () => applyNav("closed"));
+  });
+
+  document.addEventListener("click", (event) => {
+    if (document.documentElement.dataset.nav !== "open") return;
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const clickedToggle = navButton && navButton.contains(target);
+    const clickedNav = navElement && navElement.contains(target);
+    if (!clickedToggle && !clickedNav) {
+      applyNav("closed");
+    }
+  });
+
+  // Solid header once the page scrolls past the hero's top edge.
+  const header = document.querySelector("body > header");
+  const onScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 24);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+</script>
+
+<style>
+  header {
+    min-height: calc(var(--grid-cell) * 1);
+    background: color-mix(in oklab, var(--color-surface) 62%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+    border-bottom: 1px solid transparent;
+    transition: background-color 200ms ease, border-color 200ms ease;
+  }
+
+  header:global(.is-scrolled) {
+    background: color-mix(in oklab, var(--color-surface) 86%, transparent);
+    border-bottom-color: var(--color-border);
+  }
+
+  header :global(.nav-link) {
+    position: relative;
+    white-space: nowrap;
+    padding: 0.35rem 0;
+    transition: color 150ms ease;
+  }
+
+  header :global(.nav-link:hover) {
+    color: var(--color-ink);
+  }
+
+  header :global(.nav-link[aria-current='page'])::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0.2em;
+    bottom: -0.1rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-accent);
+  }
+
+  /* The open menu covers the page, so it needs a solid background. */
+  :global(html[data-nav='open']) header {
+    background: color-mix(in oklab, var(--color-surface) 97%, transparent);
+  }
+
+  /* Make header taller on small screens */
+  @media (max-width: 720px) {
+    header {
+      min-height: calc(var(--grid-cell) * 4);
+    }
+
+    :global(html[data-nav='open']) header .content-shell {
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+  }
+</style>

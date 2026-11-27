@@ -1,0 +1,29 @@
+---
+// Registration for ETMC 2026 has closed. This page stays so that every
+// "Register" link on the site leads somewhere that says so.
+import { Icon } from 'astro-icon/components';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { getSite } from '../../utils/consts';
+import { withBase } from '../../utils/slugify';
+
+const site = await getSite();
+---
+
+<PageLayout title="Registration" description={`Registration for ${site.title} has closed. Thank you for your interest in ${site.title}.`}>
+	<section class="mx-auto max-w-2xl space-y-8 py-16 text-center">
+		<div class="space-y-5">
+			<p class="eyebrow">Registration · {site.title}</p>
+			<h1 class="page-title">Registration has closed</h1>
+		</div>
+		<p class="card flex items-start gap-3 text-left text-muted">
+			<Icon name="tabler:info-circle" size={22} class="mt-0.5 shrink-0 text-highlight" aria-hidden="true" />
+			<span class="text-lg">Registration has closed. Thank you for your interest in {site.title}.</span>
+		</p>
+		<div class="flex flex-wrap justify-center gap-3">
+			<a class="button primary" href={withBase('/program/')}>View the programme</a>
+			{site.links.contactEmail && (
+				<a class="button secondary" href={`mailto:${site.links.contactEmail}`}>Contact the organisers</a>
+			)}
+		</div>
+	</section>
+</PageLayout>

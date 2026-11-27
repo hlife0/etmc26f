@@ -1,0 +1,42 @@
+---
+// Day/night toggle with local storage persistence. The initial theme is
+// applied in BaseHead before the first paint.
+---
+
+<button
+	class="header-button"
+	type="button"
+	id="theme-toggle"
+	aria-label="Switch to night theme"
+>
+	<span class="inline-flex [html[data-theme='dark']_&]:hidden" aria-hidden="true">
+		<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="12" cy="12" r="4" />
+			<path d="M12 3v2m0 14v2m9-9h-2M5 12H3m14.95 6.95-1.414-1.414M7.464 7.464 6.05 6.05m0 11.9 1.414-1.414M18.364 5.636l-1.414 1.414" />
+		</svg>
+	</span>
+	<span class="hidden [html[data-theme='dark']_&]:inline-flex" aria-hidden="true">
+		<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+		</svg>
+	</span>
+</button>
+
+<script is:inline>
+	(() => {
+		const button = document.getElementById('theme-toggle');
+		if (!button) return;
+
+		const label = (theme) =>
+			button.setAttribute('aria-label', theme === 'dark' ? 'Switch to day theme' : 'Switch to night theme');
+
+		label(document.documentElement.dataset.theme);
+
+		button.addEventListener('click', () => {
+			const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+			localStorage.setItem('theme', next);
+			document.documentElement.dataset.theme = next;
+			label(next);
+		});
+	})();
+</script>

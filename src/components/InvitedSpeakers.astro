@@ -1,0 +1,56 @@
+---
+// Invited speakers (opening remarks, keynote, panel), taken from the
+// `guests` of the programme sessions so they are written down only once.
+import { Icon } from 'astro-icon/components';
+import GuestCard from './GuestCard.astro';
+import { getSessions, sessionHref, sessionTypes } from '../utils/sessions';
+import { formatDayMonth, formatTimeRange } from '../utils/dates';
+import { getSite } from '../utils/consts';
+import { withBase } from '../utils/slugify';
+
+const site = await getSite();
+const sessions = (await getSessions()).filter((session) => session.data.guests.length > 0);
+---
+
+{sessions.length > 0 && (
+	<div class="grid gap-5 md:grid-cols-3">
+		{sessions.map((session) => (
+			<a class="card invited flex flex-col gap-3" href={withBase(sessionHref(session))}>
+				<p class="eyebrow inline-flex items-center gap-2">
+					<Icon name={sessionTypes[session.data.type].icon} size={14} aria-hidden="true" />
+					{session.data.title}
+				</p>
+				{session.data.talkTitle && <p class="talk-title">{session.data.talkTitle}</p>}
+				<ul class="grid list-none gap-4 p-0">
+					{session.data.guests.map((guest) => (
+						<li><GuestCard guest={guest} size={session.data.guests.length > 1 ? 'sm' : 'md'} /></li>
+					))}
+				</ul>
+				<p class="mt-auto mb-0 pt-1 text-sm text-muted">
+					{site.eventDates[session.data.day - 1] && formatDayMonth(site.eventDates[session.data.day - 1]!)} · {formatTimeRange(session.data.startsAt, session.data.endsAt)}
+				</p>
+			</a>
+		))}
+	</div>
+)}
+
+<style>
+	.talk-title {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: 1.05rem;
+		font-weight: 600;
+		font-style: italic;
+		line-height: 1.35;
+		color: var(--color-ink);
+	}
+
+	.invited {
+		transition: transform 200ms ease, border-color 200ms ease;
+	}
+
+	.invited:hover {
+		transform: translateY(-3px);
+		border-color: color-mix(in oklab, var(--color-accent) 45%, var(--color-border));
+	}
+</style>

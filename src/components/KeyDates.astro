@@ -1,0 +1,81 @@
+---
+// Key dates: the call-for-papers deadlines, any extra dates from
+// site-config.yml and the conference days, in date order. Past dates are
+// struck through and the next one is marked; see TimeStates.astro.
+import { getSite } from '../utils/consts';
+import { formatDate, formatDayMonth, hkMoment, isPast, toIsoDate } from '../utils/dates';
+
+const site = await getSite();
+const all = [
+	...(site.cfp?.deadlines ?? []).map((deadline) => ({
+		label: `${deadline.label} deadline${deadline.detail ? ` (${deadline.detail.toLowerCase()})` : ''}`,
+		date: deadline.date,
+		note: deadline.time ? `${deadline.time} Hong Kong time` : undefined,
+		ends: deadline.date ? hkMoment(deadline.date, deadline.time) : undefined,
+	})),
+	...site.dates.map((item) => ({ ...item, ends: item.date ? hkMoment(item.date) : undefined })),
+	...site.eventDates.map((date, index) => ({
+		label: `Conference Day ${index + 1}`,
+		date,
+		note: `${formatDayMonth(date).split(' ')[0]}, ${site.startTime}–${site.endTime}, ${site.venue.shortName}`,
+		ends: hkMoment(date, site.endTime),
+	})),
+].sort((a, b) => (a.date?.valueOf() ?? Infinity) - (b.date?.valueOf() ?? Infinity));
+const dates = all.map((item) => ({ ...item, past: item.ends ? isPast(item.ends) : false }));
+const nextIndex = dates.findIndex((item) => item.ends && !item.past);
+---
+
+<ol class="key-dates list-none p-0" data-sequence>
+	{dates.map((item, index) => (
+		<li class:list={['key-date', { 'is-past': item.past, 'is-next': index === nextIndex }]} data-ends={item.ends}>
+			<time class:list={['key-date-when', { tbc: !item.date }]} datetime={item.date ? toIsoDate(item.date) : undefined}>
+				{formatDate(item.date)}
+			</time>
+			<div>
+				<p class="font-semibold text-ink">{item.label}</p>
+				{item.note && <p class="text-sm text-muted">{item.note}</p>}
+			</div>
+			<span class="pill key-date-badge when-next">Next</span>
+		</li>
+	))}
+</ol>
+<style>
+	.key-date {
+		display: grid;
+		grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 1rem;
+		padding: 0.95rem 0;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.key-date:first-child {
+		border-top: 1px solid var(--color-border);
+	}
+
+	.key-date-when {
+		font-family: var(--font-display);
+		font-size: 0.92rem;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		color: var(--color-ink);
+	}
+
+	.key-date.is-past {
+		opacity: 0.5;
+	}
+
+	.key-date.is-past p {
+		text-decoration: line-through;
+		text-decoration-thickness: 1px;
+	}
+
+	.key-date.is-next .key-date-when {
+		color: var(--color-accent);
+	}
+
+	.key-date-badge {
+		border-color: var(--color-accent);
+		color: var(--color-accent);
+	}
+</style>

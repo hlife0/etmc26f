@@ -1,0 +1,9 @@
+---
+const { class: className = '' } = Astro.props;
+---
+
+<div
+	class={`prose prose-lg max-w-none prose-headings:font-display prose-headings:[color:var(--color-ink)] prose-p:[color:var(--color-muted)] prose-li:[color:var(--color-muted)] prose-strong:[color:var(--color-ink)] prose-a:[color:var(--color-accent)] ${className}`.trim()}
+>
+	<slot />
+</div>

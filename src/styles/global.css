@@ -1,0 +1,361 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Colours follow the ETMC 2026 palette from the design team:
+   Pacific Cyan #049CB4, Yale Blue #04416B, Honey Bronze #F3B241,
+   Tomato #FF6644 and Pure Red #F50603.
+   Day theme: Yale Blue ink and buttons, a deepened Tomato for small text
+   (the pure palette colours are too light to read at small sizes on white).
+   Night theme: deep Yale-tinted navy, Honey Bronze buttons, Tomato accents.
+   Every colour on the site comes from these tokens. */
+
+@theme {
+	--radius-card: 20px;
+	--grid-divisions: 20;
+	--content-columns: 18;
+	--grid-cell: calc(100vw / var(--grid-divisions));
+	--content-width: calc(var(--grid-cell) * var(--content-columns));
+
+	/* Futura first (the design team's choice) where it is installed, as on
+	   Apple devices; otherwise Jost, an open-source typeface modelled on
+	   Futura, self-hosted so every visitor sees the same design. */
+	--font-sans: "Jost Variable", "Futura PT", Futura, ui-sans-serif, system-ui, sans-serif;
+	--font-display: "Futura PT", Futura, "Jost Variable", ui-sans-serif, system-ui, sans-serif;
+
+	--color-cyan: #049cb4;
+	--color-yale: #04416b;
+	--color-honey: #f3b241;
+	--color-tomato: #ff6644;
+	--color-red: #f50603;
+
+	--color-ink: #0a2236;
+	--color-muted: color-mix(in oklab, var(--color-ink) 74%, transparent);
+	--color-paper: #f6f8fb;
+	--color-surface: #ffffff;
+	--color-border: color-mix(in oklab, var(--color-ink) 13%, transparent);
+	--color-accent: #cc3d1c;
+	--color-brand: #04416b;
+	--color-brand-contrast: #ffffff;
+	--color-highlight: #049cb4;
+}
+
+@layer base {
+	:root,
+	:root[data-theme="light"] {
+		color-scheme: light;
+		--color-ink: #0a2236;
+		--color-muted: color-mix(in oklab, var(--color-ink) 74%, transparent);
+		--color-paper: #f6f8fb;
+		--color-surface: #ffffff;
+		--color-border: color-mix(in oklab, var(--color-ink) 13%, transparent);
+		--color-accent: #cc3d1c;
+		--color-brand: #04416b;
+		--color-brand-contrast: #ffffff;
+		--color-highlight: #049cb4;
+		--grid-line: color-mix(in oklab, var(--color-yale) 6%, transparent);
+		--glow:
+			radial-gradient(60rem 30rem at 85% -10%, rgb(4 156 180 / 9%), transparent 70%),
+			radial-gradient(40rem 24rem at 0% 0%, rgb(243 178 65 / 7%), transparent 70%);
+	}
+
+	:root[data-theme="dark"] {
+		color-scheme: dark;
+		--color-ink: #eef3f8;
+		--color-muted: color-mix(in oklab, var(--color-ink) 74%, transparent);
+		--color-paper: #03101c;
+		--color-surface: #0a1d2e;
+		--color-border: color-mix(in oklab, var(--color-ink) 14%, transparent);
+		--color-accent: #ff6644;
+		--color-brand: #f3b241;
+		--color-brand-contrast: #03182a;
+		--color-highlight: #2bb7cc;
+		--grid-line: color-mix(in oklab, var(--color-ink) 5%, transparent);
+		--glow:
+			radial-gradient(60rem 30rem at 85% -10%, rgb(4 156 180 / 12%), transparent 70%),
+			radial-gradient(40rem 24rem at 0% 0%, rgb(243 178 65 / 6%), transparent 70%);
+	}
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		margin: 0;
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+		font-family: var(--font-sans);
+		font-size: 1.0625rem;
+		line-height: 1.6;
+		color: var(--color-ink);
+		background-color: var(--color-paper);
+		background-image:
+			var(--glow),
+			linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+			linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
+		/* --glow holds two gradients, hence two full-size entries. */
+		background-size: 100% 100%, 100% 100%, var(--grid-cell) var(--grid-cell), var(--grid-cell) var(--grid-cell);
+		-webkit-font-smoothing: antialiased;
+		transition: background-color 250ms ease, color 250ms ease;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-family: var(--font-display);
+		letter-spacing: -0.01em;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	::selection {
+		background: color-mix(in oklab, var(--color-honey) 45%, transparent);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-highlight);
+		outline-offset: 3px;
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		clip-path: inset(50%);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.sr-only:focus,
+	.sr-only:active {
+		position: static;
+		width: auto;
+		height: auto;
+		margin: 0;
+		overflow: visible;
+		clip: auto;
+		clip-path: none;
+		white-space: normal;
+	}
+
+	/* Time-dependent visibility, kept current by components/TimeStates.astro. */
+	.show-if-past:not(.is-past),
+	.show-if-next:not(.is-next),
+	.hide-if-past.is-past,
+	[data-ends]:not(.is-past) .when-past,
+	[data-ends]:not(.is-next) .when-next {
+		display: none !important;
+	}
+
+	/* Day/night pairs: show the variant that matches the theme. */
+	:root[data-theme="dark"] .only-day,
+	:root:not([data-theme="dark"]) .only-night {
+		display: none !important;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			transition-duration: 0.01ms !important;
+		}
+	}
+}
+
+@layer components {
+	.text-muted {
+		color: var(--color-muted);
+	}
+
+	.text-subtle {
+		color: color-mix(in oklab, var(--color-ink) 50%, transparent);
+	}
+
+	.hover\:text-ink:hover {
+		color: var(--color-ink);
+	}
+
+	/* Header control styles (shared) */
+	.header-button {
+		@apply inline-flex h-[34px] w-[34px] md:h-9 md:w-9 items-center justify-center rounded-full transition duration-150 ease-out;
+		border: 1px solid var(--color-border);
+		background: color-mix(in oklab, var(--color-surface) 92%, transparent 8%);
+		color: var(--color-ink);
+		transition-property: background-color, color, border-color, transform;
+		transition-duration: 150ms;
+		transition-timing-function: ease-out;
+		cursor: pointer;
+	}
+
+	.header-button:hover {
+		border-color: color-mix(in oklab, var(--color-ink) 32%, transparent);
+		background: color-mix(in oklab, var(--color-surface) 85%, var(--color-ink) 5%);
+		transform: translateY(-1px);
+	}
+
+	.header-button[aria-pressed='true'] {
+		border-color: color-mix(in oklab, var(--color-ink) 38%, transparent);
+		background: color-mix(in oklab, var(--color-ink) 8%, var(--color-surface) 88%);
+	}
+
+	.header-button svg {
+		display: inline-flex;
+		align-items: center;
+	}
+
+	.eyebrow {
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.32em;
+		text-transform: uppercase;
+		font-size: 0.68rem;
+		color: var(--color-accent);
+	}
+
+	.section-title {
+		font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+		font-weight: 650;
+		line-height: 1.12;
+		color: var(--color-ink);
+	}
+
+	.page-title {
+		font-size: clamp(2.3rem, 4.6vw, 3.6rem);
+		font-weight: 700;
+		line-height: 1.06;
+		color: var(--color-ink);
+	}
+
+	.lead {
+		max-width: 46rem;
+		font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+		line-height: 1.7;
+		color: var(--color-muted);
+	}
+
+	.button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.45rem;
+		min-height: 2.75rem;
+		padding: 0.65rem 1.2rem;
+		border-radius: 999px;
+		border: 1px solid var(--color-border);
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 0.74rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		background: color-mix(in oklab, var(--color-surface) 92%, transparent);
+		color: var(--color-ink);
+		transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease,
+			transform 150ms ease, box-shadow 150ms ease;
+	}
+
+	.button.primary {
+		background: var(--color-brand);
+		color: var(--color-brand-contrast);
+		border-color: var(--color-brand);
+		box-shadow: 0 10px 30px -12px color-mix(in oklab, var(--color-brand) 70%, transparent);
+	}
+
+	.button.secondary {
+		background: color-mix(in oklab, var(--color-ink) 5%, var(--color-surface));
+		color: var(--color-ink);
+	}
+
+	.button:hover {
+		transform: translateY(-1px);
+		border-color: color-mix(in oklab, var(--color-ink) 30%, transparent);
+	}
+
+	.button.primary:hover {
+		border-color: var(--color-brand);
+		box-shadow: 0 16px 34px -12px color-mix(in oklab, var(--color-brand) 80%, transparent);
+	}
+
+	.button[aria-disabled='true'] {
+		opacity: 0.55;
+		pointer-events: none;
+		box-shadow: none;
+	}
+
+	.card {
+		border: 1px solid var(--color-border);
+		background: var(--color-surface);
+		border-radius: var(--radius-card);
+		padding: 1.4rem;
+	}
+
+	.pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.2rem 0.65rem;
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		font-size: 0.78rem;
+		color: var(--color-muted);
+		white-space: nowrap;
+	}
+
+	.tbc {
+		color: color-mix(in oklab, var(--color-ink) 50%, transparent);
+		font-style: italic;
+	}
+
+	.content-shell {
+		width: 100%;
+		max-width: var(--content-width);
+		margin: 0 auto;
+		padding-left: var(--grid-cell);
+		padding-right: var(--grid-cell);
+	}
+
+	/* Full-bleed photo bands break out of the content column. */
+	.full-bleed {
+		width: 100vw;
+		max-width: none;
+		margin-left: calc(50% - 50vw);
+	}
+
+	/* The five palette colours as one strip, in the order of the design
+	   team's palette. Used as a brand line on the footer and hero. */
+	.palette-bar {
+		height: 4px;
+		background: linear-gradient(
+			90deg,
+			var(--color-cyan) 0 20%,
+			var(--color-yale) 20% 40%,
+			var(--color-honey) 40% 60%,
+			var(--color-tomato) 60% 80%,
+			var(--color-red) 80% 100%
+		);
+	}
+
+	.post-article {
+		display: grid;
+		gap: 1.25rem;
+		color: var(--color-ink);
+	}
+}
