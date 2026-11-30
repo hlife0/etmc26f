@@ -65,13 +65,12 @@ site:
     # route from the nearest lift (Lift 19) to the room.
     pathAdvisorUrl: https://pathadvisor.ust.hk/search/nearest/lift/from/2126D/floor/2/at/normalized/1183,678,3
     campusMapUrl: https://publish.ust.hk/univ/maps/Campus_Map_Color.pdf
-    mapUrl: https://www.openstreetmap.org/search?query=Hong%20Kong%20University%20of%20Science%20and%20Technology
 
   links:
     register:                  # (unused: registration has closed)
     submit:                    # URL of the abstract submission form
     contactEmail: lang2071conference@gmail.com
-    instagram: https://www.instagram.com/lang2071_conference/
+    instagram: https://www.instagram.com/etmc2026/
 
   # Call for papers. The rules on the Call for Papers page follow the LANG 2071
   # course materials. Deadlines are listed in order; `time` is optional.

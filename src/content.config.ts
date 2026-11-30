@@ -181,7 +181,6 @@ const site = defineCollection({
 			officialUrl: z.string().url(),
 			pathAdvisorUrl: z.string().url().nullish(),
 			campusMapUrl: z.string().url().nullish(),
-			mapUrl: z.string().url(),
 		}),
 		cfp: z
 			.object({
