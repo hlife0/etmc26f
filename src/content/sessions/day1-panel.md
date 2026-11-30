@@ -1,6 +1,6 @@
 ---
 title: Panel Discussion
-description: A panel discussion with four invited panellists, followed by questions from the audience.
+description: A panel discussion with three invited panellists, followed by questions from the audience.
 type: panel
 day: 1
 startsAt: "12:35"
@@ -16,17 +16,6 @@ guests:
       Dr Amin holds a PhD from HKUST. His work in education applies virtual
       reality and gamification to anatomy, physiology and biomedical
       education.
-  - name: Prof. Marshal Liu
-    role: Senior Lecturer and Associate Professor of Engineering Education
-    affiliation: Department of Chemical and Biological Engineering, HKUST
-    photo: ../../assets/guests/marshal-liu.jpg
-    url: https://cbe.hkust.edu.hk/people/marshal-ys-liu-liuyuanshuai
-    bio: >-
-      Prof. Liu is Associate Director of the Center for Engineering Education
-      Innovation at HKUST. He holds a PhD in Biochemical Engineering from The
-      Hong Kong Polytechnic University, and his interests include bioprocess
-      engineering, food processing and engineering education. He received the
-      HKUST Common Core Teaching Excellence Award in 2019.
   - name: Dr Man Fung Cheung
     role: Assistant Professor of Science Education
     affiliation: Department of Physics, HKUST
@@ -48,3 +37,5 @@ guests:
 ---
 
 The panel discussion runs for 45 minutes, including questions from the audience.
+
+Prof. Marshal Liu was originally scheduled to join the panel but was unable to take part.
